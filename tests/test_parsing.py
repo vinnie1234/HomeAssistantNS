@@ -132,3 +132,10 @@ def test_a_missing_required_field_is_refused():
 
     with pytest.raises(KeyError):
         parse_trip(raw)
+
+
+def test_the_exit_side_of_the_end_of_a_leg_is_parsed() -> None:
+    trip = parse_trips(load_fixture_json("trips.json"))[0]
+
+    assert trip.legs[-1].destination.exit_side == "RIGHT"
+    assert trip.legs[0].origin.exit_side is None

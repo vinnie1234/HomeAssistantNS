@@ -74,6 +74,7 @@ def _parse_leg_end(raw: JsonObject) -> LegEnd:
         actual_time=parse_time(raw.get("actualDateTime")),
         planned_track=raw.get("plannedTrack"),
         actual_track=raw.get("actualTrack"),
+        exit_side=raw.get("exitSide"),
     )
 
 

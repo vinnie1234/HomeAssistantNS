@@ -91,6 +91,8 @@ def planned_trains(routes: Iterable[RouteCoordinator], person: str) -> list[Plan
                         to_name=leg.destination.name,
                         departure=leg.origin.actual_time or leg.origin.planned_time,
                         arrival=leg.destination.actual_time or leg.destination.planned_time,
+                        to_track=leg.destination.actual_track or leg.destination.planned_track,
+                        exit_side=leg.destination.exit_side,
                     )
                 )
     return planned

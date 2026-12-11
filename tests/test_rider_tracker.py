@@ -99,6 +99,8 @@ async def test_moving_along_with_a_train_puts_the_person_in_it(
     assert status.attributes["train"]["number"] == train_number
     assert status.attributes["position"]["live"] is True
     assert status.attributes["next"] is not None, "the next stop of the journey"
+    assert status.attributes["exit"]["station"] == "Amsterdam Centraal"
+    assert status.attributes["exit"]["side"] == "right", "the recorded trips exit on the right"
     assert entry.runtime_data.riders.snapshot(PERSON).journey is not None
 
 

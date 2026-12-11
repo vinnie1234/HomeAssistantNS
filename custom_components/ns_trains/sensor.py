@@ -298,7 +298,7 @@ class NsRiderSensor(NsRiderEntity, SensorEntity):
     _attr_translation_key = "rider_status"
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = [STATUS_NONE, STATUS_AT_STATION, STATUS_BOARDING, STATUS_ON_TRAIN]
-    _unrecorded_attributes = frozenset({"previous", "next", "last", "position", "boarding", "train", "station"})
+    _unrecorded_attributes = frozenset({"previous", "next", "last", "position", "boarding", "exit", "train", "station"})
 
     def __init__(self, tracker, person: str) -> None:
         super().__init__(tracker, person, "status")

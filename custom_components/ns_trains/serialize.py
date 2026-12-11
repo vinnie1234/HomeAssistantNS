@@ -17,6 +17,11 @@ def _iso(value: datetime | None) -> str | None:
     return value.isoformat() if value else None
 
 
+def _side(value: str | None) -> str | None:
+    """The side of the train where the doors open: "left", "right" or None when it is not known."""
+    return value.lower() if value and value.upper() in ("LEFT", "RIGHT") else None
+
+
 def stop_to_dict(stop: Stop) -> JsonObject:
     return {
         "name": stop.name,
@@ -53,6 +58,7 @@ def leg_to_dict(leg: Leg, *, with_stops: bool = False) -> JsonObject:
         "planned_track": leg.origin.planned_track,
         "actual_track": leg.origin.actual_track,
         "arrival_track": leg.destination.actual_track or leg.destination.planned_track,
+        "exit_side": _side(leg.destination.exit_side),
         "cancelled": leg.cancelled,
         "crowd": leg.crowd_forecast,
         "messages": list(leg.messages),
@@ -174,6 +180,17 @@ def rider_to_dict(snapshot: RiderSnapshot, *, with_stops: bool = False) -> JsonO
         "previous": journey_stop_to_dict(progress.previous) if progress and progress.previous else None,
         "next": journey_stop_to_dict(progress.next) if progress and progress.next else None,
         "last": journey_stop_to_dict(progress.last) if progress else None,
+        # Where this person gets off, known when the train is one of their routes
+        "exit": (
+            {
+                "station": planned.to_name,
+                "arrival": _iso(planned.arrival),
+                "track": planned.to_track,
+                "side": _side(planned.exit_side),
+            }
+            if planned
+            else None
+        ),
         "boarding": (
             {
                 "from": planned.from_name,

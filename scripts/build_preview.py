@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 from custom_components.ns_trains.models import Vehicle  # noqa: E402
 from custom_components.ns_trains.parsing import parse_departures, parse_journey, parse_trips  # noqa: E402
 from custom_components.ns_trains.rider_tracker import RiderSnapshot  # noqa: E402
-from custom_components.ns_trains.riders import STATUS_ON_TRAIN, Assessment, progress_on  # noqa: E402
+from custom_components.ns_trains.riders import STATUS_ON_TRAIN, Assessment, PlannedTrain, progress_on  # noqa: E402
 from custom_components.ns_trains.serialize import departure_to_dict, rider_to_dict, trip_to_dict  # noqa: E402
 
 
@@ -47,7 +47,11 @@ def rider():
     a, b = journey.stopping_stops[1], journey.stopping_stops[2]
     position = ((a.lat * 2 + b.lat) / 3, (a.lng * 2 + b.lng) / 3)
     vehicle = Vehicle(journey.number, position[0], position[1], 112.0, 90.0, journey.category, 50.0)
-    assessment = Assessment(STATUS_ON_TRAIN, train_number=journey.number, vehicle=vehicle)
+    last = journey.stopping_stops[-1]
+    planned = PlannedTrain(
+        journey.number, journey.name, "UT", a.name, last.name, a.departure, last.arrival, last.track, "RIGHT"
+    )
+    assessment = Assessment(STATUS_ON_TRAIN, train_number=journey.number, vehicle=vehicle, planned=planned)
     snapshot = RiderSnapshot("person.carleen", assessment, journey, progress_on(journey, position), position, True)
     return {**rider_to_dict(snapshot, with_stops=True), "name": "Carleen", "picture": None}
 

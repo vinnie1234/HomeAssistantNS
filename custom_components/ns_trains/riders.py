@@ -73,6 +73,8 @@ class PlannedTrain:
     to_name: str
     departure: datetime
     arrival: datetime
+    to_track: str | None = None
+    exit_side: str | None = None  # "LEFT" or "RIGHT": the side of the train where the doors open at the end
 
 
 @dataclass(frozen=True, slots=True)

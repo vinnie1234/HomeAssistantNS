@@ -72,6 +72,8 @@ class LegEnd:
     actual_time: datetime | None
     planned_track: str | None
     actual_track: str | None
+    # Which side of the train the doors open at this station ("LEFT" or "RIGHT"), known for the end of a leg
+    exit_side: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
