@@ -8,13 +8,15 @@ from typing import Any
 import aiohttp
 
 from .const import API_BASE_URL, API_KEY_HEADER, API_TIMEOUT_SECONDS
-from .models import Departure, Disruption, Station, Trip, TripRequest
+from .models import Departure, Disruption, Journey, Station, Trip, TripRequest, Vehicle
 from .parsing import (
     parse_departures,
     parse_disruptions,
+    parse_journey,
     parse_stations,
     parse_trip,
     parse_trips,
+    parse_vehicles,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -24,6 +26,8 @@ TRIPS_PATH = "reisinformatie-api/api/v3/trips"
 TRIP_PATH = "reisinformatie-api/api/v3/trips/trip"
 DEPARTURES_PATH = "reisinformatie-api/api/v2/departures"
 DISRUPTIONS_PATH = "disruptions/v3"
+VEHICLES_PATH = "virtual-train-api/api/vehicle"
+JOURNEY_PATH = "reisinformatie-api/api/v2/journey"
 
 
 class NsError(Exception):
@@ -130,6 +134,25 @@ class NsClient:
         else:
             raw = await self._get(DISRUPTIONS_PATH, {"isActive": "true"})
         return self._parse(parse_disruptions, raw)
+
+    async def async_vehicles(self, lat: float, lng: float, radius_m: int, limit: int = 50) -> list[Vehicle]:
+        """The trains within a radius of a point, with their live position and speed."""
+        raw = await self._get(
+            VEHICLES_PATH,
+            {
+                "lat": f"{lat:.6f}",
+                "lng": f"{lng:.6f}",
+                "radius": str(radius_m),
+                "limit": str(limit),
+                "features": "trein",
+            },
+        )
+        return self._parse(parse_vehicles, raw)
+
+    async def async_journey(self, train_number: str) -> Journey:
+        """One train today: every station on its way with the planned and real-time times."""
+        raw = await self._get(JOURNEY_PATH, {"train": train_number, "lang": self._language})
+        return self._parse(parse_journey, raw)
 
     async def _get(self, path: str, params: dict[str, str] | None = None) -> Any:
         headers = {API_KEY_HEADER: self._api_key, "Accept-Language": self._language}

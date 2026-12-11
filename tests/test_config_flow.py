@@ -179,16 +179,20 @@ async def test_the_way_back_is_added_with_the_stations_swapped(hass: HomeAssista
     assert back.data[CONF_PERSON] == "person.vincent"
 
 
-async def test_the_work_day_template_adds_both_ways(hass: HomeAssistant, mock_client) -> None:
-    entry = await _loaded_entry(hass)
+async def _work_day_flow(hass: HomeAssistant, entry, work_times: dict | None):
+    """Run the work day template; `work_times` is what the work day step gets, None to accept its suggestions."""
     result = await _start_route_flow(hass, entry)
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"],
         {CONF_NAME: "Work", CONF_PERSON: "person.vincent", CONF_FROM: "UT", CONF_TO: "ASD", "add_return": False},
     )
-
     result = await hass.config_entries.subentries.async_configure(result["flow_id"], {"timing": "workday"})
-    assert result["step_id"] == "options"  # no separate time step: the template sets the times
+    assert result["step_id"] == "workday"
+    suggestions = {"arrive_time": "09:00:00", "leave_time": "17:30:00", "arrive_offset": 0, "leave_offset": 0}
+    result = await hass.config_entries.subentries.async_configure(
+        result["flow_id"], {**suggestions, "weekdays": ["mon", "tue", "wed", "thu", "fri"], **(work_times or {})}
+    )
+    assert result["step_id"] == "options"
     await hass.config_entries.subentries.async_configure(
         result["flow_id"],
         {
@@ -200,13 +204,57 @@ async def test_the_work_day_template_adds_both_ways(hass: HomeAssistant, mock_cl
         },
     )
     await hass.async_block_till_done()
-
     by_title = {route.title: route for route in routes_of(entry)}
-    there, back = by_title["Work"], by_title["Work (return)"]
+    return by_title["Work"], by_title["Work (return)"]
+
+
+async def test_the_work_day_template_suggests_times_and_adds_both_ways(hass: HomeAssistant, mock_client) -> None:
+    entry = await _loaded_entry(hass)
+
+    there, back = await _work_day_flow(hass, entry, None)
+
     assert (there.data["timing"], there.data["time"]) == ("arrival", "09:00:00")
     assert (back.data["timing"], back.data["time"]) == ("departure", "17:30:00")
     assert there.data["weekdays"] == back.data["weekdays"] == ["mon", "tue", "wed", "thu", "fri"]
+    assert "time_entity" not in there.data
+    assert "time_entity" not in back.data
     assert back.data[CONF_PERSON] == "person.vincent"
+    assert (back.data[CONF_FROM], back.data[CONF_TO]) == ("ASD", "UT")
+
+
+async def test_the_work_day_takes_the_users_own_times_and_entities(hass: HomeAssistant, mock_client) -> None:
+    entry = await _loaded_entry(hass)
+
+    there, back = await _work_day_flow(
+        hass,
+        entry,
+        {
+            "arrive_time": "07:45:00",
+            "arrive_offset": -15,
+            "leave_time": "16:00:00",
+            "leave_entity": "calendar.shift",
+            "leave_offset": 10,
+            "weekdays": ["tue", "wed", "thu"],
+        },
+    )
+
+    assert (there.data["time"], there.data["time_offset"]) == ("07:45:00", -15)
+    assert "time_entity" not in there.data
+    assert (back.data["time"], back.data["time_offset"]) == ("16:00:00", 10)
+    assert back.data["time_entity"] == "calendar.shift"
+    assert there.data["weekdays"] == back.data["weekdays"] == ["tue", "wed", "thu"]
+
+
+async def test_the_work_day_can_follow_an_entity_for_each_way(hass: HomeAssistant, mock_client) -> None:
+    entry = await _loaded_entry(hass)
+
+    there, back = await _work_day_flow(
+        hass, entry, {"arrive_entity": "input_datetime.start", "leave_entity": "input_datetime.end"}
+    )
+
+    assert there.data["time_entity"] == "input_datetime.start"
+    assert back.data["time_entity"] == "input_datetime.end"
+    assert (there.data["timing"], back.data["timing"]) == ("arrival", "departure")
 
 
 async def test_a_route_at_a_fixed_time(hass: HomeAssistant, mock_client) -> None:

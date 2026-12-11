@@ -10,6 +10,7 @@ from homeassistant.core import HomeAssistant
 from .api import NsClient
 from .const import DOMAIN
 from .coordinator import BoardCoordinator, DisruptionsCoordinator, RouteCoordinator
+from .rider_tracker import RiderTracker
 from .stations import StationDirectory
 
 
@@ -21,6 +22,8 @@ class NsRuntimeData:
     # Coordinators by subentry id, so a route's id is the id of its subentry
     routes: dict[str, RouteCoordinator] = field(default_factory=dict)
     boards: dict[str, BoardCoordinator] = field(default_factory=dict)
+    # Follows the persons of the routes; made once the routes exist
+    riders: RiderTracker | None = None
 
 
 type NsConfigEntry = ConfigEntry[NsRuntimeData]

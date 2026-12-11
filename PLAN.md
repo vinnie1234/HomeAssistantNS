@@ -203,3 +203,10 @@ M0 kan direct. Vanaf M1 is een echte API-sleutel nodig.
 - Een aankomstenbord is niet gebouwd; alleen het vertrekbord.
 - De unieke id van de config entry volgt niet uit de sleutel; een dubbele sleutel wordt herkend door de opgeslagen sleutels te vergelijken.
 - `hacs.json` vraagt Home Assistant 2026.2.0, de versie waarop de tests draaien.
+
+## Treinherkenning en live trein (na v1.0.0)
+
+- Wie in de trein zit of gaat instappen: `riders.py` (zuivere logica), `rider_tracker.py` (Home Assistant), sensor Trein en binaire sensor In de trein per persoon met een route.
+- Bronnen: de locatie van de `person`-entiteit, `virtual-train-api/api/vehicle` (live treinposities rond een punt) en `reisinformatie-api/api/v2/journey` (alle haltes van een trein).
+- Leert per persoon en station of er wordt ingestapt, zodat iemand die op een station werkt niet als reiziger telt.
+- De kaart toont de mensen in de trein bovenaan, de vertrekborden onderaan, en volgt een trein live (elke 10 seconden zolang de kaart open staat).

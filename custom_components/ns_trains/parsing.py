@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from .models import Departure, Disruption, Leg, LegEnd, Station, Stop, Trip
+from .models import Departure, Disruption, Journey, JourneyStop, Leg, LegEnd, Station, Stop, Trip, Vehicle
 
 JsonObject = dict[str, Any]
 
@@ -163,3 +163,64 @@ def parse_disruption(raw: JsonObject) -> Disruption:
 
 def parse_disruptions(raw: list[JsonObject]) -> list[Disruption]:
     return [parse_disruption(disruption) for disruption in raw]
+
+
+def parse_vehicle(raw: JsonObject) -> Vehicle:
+    return Vehicle(
+        number=str(raw["treinNummer"]),
+        lat=raw["lat"],
+        lng=raw["lng"],
+        speed_kmh=float(raw.get("snelheid") or 0.0),
+        bearing=raw.get("richting"),
+        category=raw.get("type"),
+        accuracy_m=raw.get("horizontaleNauwkeurigheid"),
+    )
+
+
+def parse_vehicles(raw: JsonObject) -> list[Vehicle]:
+    return [parse_vehicle(vehicle) for vehicle in raw["payload"]["treinen"]]
+
+
+def _parse_journey_stop(raw: JsonObject) -> JourneyStop:
+    place = raw["stop"]
+    arrival = (raw.get("arrivals") or [{}])[0]
+    departure = (raw.get("departures") or [{}])[0]
+    # A stop where the train does not stop has no times
+    stopping = bool(arrival or departure)
+    track_source = departure or arrival
+    return JourneyStop(
+        name=place["name"],
+        uic_code=place.get("uicCode"),
+        lat=place["lat"],
+        lng=place["lng"],
+        stopping=stopping,
+        planned_arrival=parse_time(arrival.get("plannedTime")),
+        actual_arrival=parse_time(arrival.get("actualTime")),
+        planned_departure=parse_time(departure.get("plannedTime")),
+        actual_departure=parse_time(departure.get("actualTime")),
+        planned_track=track_source.get("plannedTrack"),
+        actual_track=track_source.get("actualTrack"),
+        cancelled=bool(arrival.get("cancelled") or departure.get("cancelled")),
+    )
+
+
+def parse_journey(raw: JsonObject) -> Journey:
+    payload = raw["payload"]
+    stops = tuple(_parse_journey_stop(stop) for stop in payload["stops"])
+    if len(stops) < 2:
+        raise ValueError("a journey needs at least two stations")
+    product = next(
+        (
+            event["product"]
+            for stop in payload["stops"]
+            for event in (*stop.get("departures", []), *stop.get("arrivals", []))
+        ),
+        {},
+    )
+    return Journey(
+        number=str(payload["productNumbers"][0]),
+        category=product.get("shortCategoryName"),
+        category_name=product.get("longCategoryName"),
+        destination=payload["stops"][0].get("destination"),
+        stops=stops,
+    )

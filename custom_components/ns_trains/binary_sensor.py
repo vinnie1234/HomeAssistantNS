@@ -15,7 +15,8 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import RouteCoordinator, RouteResult
 from .data import NsConfigEntry
-from .entity import NsRouteEntity
+from .entity import NsRiderEntity, NsRouteEntity
+from .riders import STATUS_ON_TRAIN
 
 
 def _disrupted(result: RouteResult) -> bool | None:
@@ -60,6 +61,10 @@ async def async_setup_entry(
             (NsRouteBinarySensor(coordinator, description) for description in ROUTE_BINARY_SENSORS),
             config_subentry_id=subentry_id,
         )
+    if entry.runtime_data.riders:
+        async_add_entities(
+            NsRiderBinarySensor(entry.runtime_data.riders, person) for person in entry.runtime_data.riders.persons
+        )
 
 
 class NsRouteBinarySensor(NsRouteEntity, BinarySensorEntity):
@@ -72,3 +77,17 @@ class NsRouteBinarySensor(NsRouteEntity, BinarySensorEntity):
     @property
     def is_on(self) -> bool | None:
         return self.entity_description.value_fn(self.result)
+
+
+class NsRiderBinarySensor(NsRiderEntity, BinarySensorEntity):
+    """On while the person is in a train."""
+
+    _attr_translation_key = "on_train"
+    _attr_icon = "mdi:train"
+
+    def __init__(self, tracker, person: str) -> None:
+        super().__init__(tracker, person, "on_train")
+
+    @property
+    def is_on(self) -> bool:
+        return self.snapshot.status == STATUS_ON_TRAIN

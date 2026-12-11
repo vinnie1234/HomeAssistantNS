@@ -11,6 +11,9 @@
  *   show_person: true      # name and picture of the person linked to the route
  *   show_details: true     # button that expands the journey: stops, platforms, transfers, disruptions
  *   show_edit: true        # admins: add / edit / remove routes
+ *   show_boards: true      # the departure boards of the stations you added
+ *   max_board: 5           # departures per board
+ *   show_riders: true      # who is in a train now (or about to board), which train and where; tap to follow it live
  *   person: person.vincent # only routes of this person
  *   my_routes_only: false  # only routes of the person linked to the logged-in user
  *   height: 520            # card height in px on wide screens
@@ -76,6 +79,20 @@ const TEXT = {
     weekday: { mon: "ma", tue: "di", wed: "wo", thu: "do", fri: "vr", sat: "za", sun: "zo" },
     pick_station: "Kies een station uit de lijst",
     save_failed: "Opslaan mislukt",
+    on_train: (name, train) => `${name} zit in de ${train}`,
+    boarding: (name, train) => `${name} gaat instappen in de ${train}`,
+    towards: "richting",
+    next_stop: "Volgende halte",
+    final_stop: "Eindstation",
+    leaves_at: (time, station) => `vertrekt ${time} van ${station}`,
+    live: "Live",
+    last_seen: "Laatst gezien",
+    follow: "Tik om de trein te volgen",
+    close_rider: "Sluiten",
+    late: (n) => `${n} min vertraagd`,
+    on_time: "op tijd",
+    boards: "Vertrekborden",
+    no_departures: "Geen vertrekkende treinen",
   },
   en: {
     loading: "Loading NS data…",
@@ -124,6 +141,20 @@ const TEXT = {
     weekday: { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun" },
     pick_station: "Pick a station from the list",
     save_failed: "Saving failed",
+    on_train: (name, train) => `${name} is on the ${train}`,
+    boarding: (name, train) => `${name} is about to board the ${train}`,
+    towards: "towards",
+    next_stop: "Next stop",
+    final_stop: "Final stop",
+    leaves_at: (time, station) => `leaves ${time} from ${station}`,
+    live: "Live",
+    last_seen: "Last seen",
+    follow: "Tap to follow the train",
+    close_rider: "Close",
+    late: (n) => `${n} min late`,
+    on_time: "on time",
+    boards: "Departure boards",
+    no_departures: "No departing trains",
   },
 };
 
@@ -208,6 +239,35 @@ const STYLE = `
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .error { color: var(--error-color, #db4437); font-size: 0.9em; }
   .chosen { font-size: 0.85em; color: var(--secondary-text-color); }
+  .boards { padding: 12px 16px; }
+  .boardhead { font-size: 0.85em; color: var(--secondary-text-color); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .board { margin-bottom: 12px; }
+  .board:last-child { margin-bottom: 0; }
+  .board .name { font-weight: 500; margin-bottom: 2px; }
+  .dep { display: grid; grid-template-columns: 4.5em 1fr auto auto; gap: 8px; align-items: center; padding: 4px 0; font-size: 0.9em; }
+  .dep.cancelled { text-decoration: line-through; opacity: 0.6; }
+  .dep .to { display: flex; flex-direction: column; min-width: 0; }
+  .dep .to small { color: var(--secondary-text-color); }
+  .riders { border-bottom: 1px solid var(--divider-color); }
+  .rider { padding: 12px 16px; cursor: pointer; background: color-mix(in srgb, ${NS_BLUE} 10%, transparent); border-bottom: 1px solid var(--divider-color); }
+  .rider:last-child { border-bottom: 0; }
+  .rider.open { background: color-mix(in srgb, ${NS_BLUE} 18%, transparent); }
+  .rider .what { font-weight: 500; }
+  .rider .sub { font-size: 0.85em; color: var(--secondary-text-color); }
+  .rider .line { margin-top: 6px; font-size: 0.9em; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+  .rider .line b { font-weight: 500; }
+  .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--success-color, #43a047); margin-right: 4px; animation: pulse 1.6s infinite; }
+  .pulse.stale { background: var(--warning-color, #f5a623); animation: none; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+  .progress { margin-top: 8px; }
+  .ps { display: grid; grid-template-columns: 4.5em 14px 1fr auto; gap: 8px; align-items: center; padding: 3px 0; font-size: 0.9em; }
+  .ps.passed { color: var(--secondary-text-color); }
+  .ps.next { font-weight: 500; }
+  .ps .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid ${NS_BLUE}; background: var(--card-background-color); }
+  .ps.passed .dot { background: var(--secondary-text-color); border-color: var(--secondary-text-color); }
+  .ps.next .dot { background: ${NS_BLUE}; }
+    .trainicon { width: 34px; height: 34px; border-radius: 50%; background: ${NS_BLUE}; color: #fff; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; }
+  .trainicon svg { width: 20px; height: 20px; fill: #fff; }
   .endpoint { width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); font-size: 13px; }
 `;
 
@@ -250,6 +310,9 @@ class NsTrainsCard extends HTMLElement {
     this._open = new Set(); // route ids whose journey details are expanded
     this._opened = new Set(); // route ids that were opened by default once
     this._stopsShown = new Set(); // `${route id}:${leg index}` whose intermediate stops are shown
+    this._boards = []; // departure boards of the stations
+    this._riders = []; // people who travel by train, from the integration
+    this._rider = null; // person whose ride is followed on the map
     this._editor = null; // draft of the route being edited, null when closed
     this._status = "loading";
   }
@@ -262,6 +325,9 @@ class NsTrainsCard extends HTMLElement {
       show_person: true,
       show_details: true,
       show_edit: true,
+      show_riders: true,
+      show_boards: true,
+      max_board: 5,
       my_routes_only: false,
       height: 520,
       ...config,
@@ -333,7 +399,8 @@ class NsTrainsCard extends HTMLElement {
 
   _timeHtml(planned, actual, big = false) {
     const real = actual || planned;
-    const late = real !== planned;
+    // Late by whole minutes only: a few seconds is the same minute on the clock
+    const late = this._clock(real) !== this._clock(planned);
     const cls = big ? "big" : "t";
     return `<span class="${cls}${late ? " late" : ""}">${esc(this._clock(real))}${late ? `<s>${esc(this._clock(planned))}</s>` : ""}</span>`;
   }
@@ -375,6 +442,8 @@ class NsTrainsCard extends HTMLElement {
 
   _onData(data) {
     this._routes = data.routes || [];
+    this._riders = data.riders || [];
+    this._boards = data.boards || [];
     this._status = null;
     if (this._selected && !this._routes.some((r) => r.id === this._selected)) this._selected = null;
     // The details of every route are open from the start; a route the user closes stays closed
@@ -389,6 +458,12 @@ class NsTrainsCard extends HTMLElement {
 
   /** Routes to show: all, those of one person, or those of the logged-in user's person. */
   _visibleRoutes() {
+    const wanted = this._wantedPerson();
+    return wanted ? this._routes.filter((route) => route.person === wanted) : this._routes;
+  }
+
+  /** The one person the card is limited to (by config, or the logged-in user's), or null for everyone. */
+  _wantedPerson() {
     let wanted = this._config.person || null;
     if (this._config.my_routes_only) {
       const userId = this._hass?.user?.id;
@@ -397,7 +472,16 @@ class NsTrainsCard extends HTMLElement {
       );
       wanted = mine ? mine.entity_id : "none";
     }
-    return wanted ? this._routes.filter((route) => route.person === wanted) : this._routes;
+    return wanted;
+  }
+
+  /** People who are in a train or about to board one. Standing at a station is not worth a line. */
+  _visibleRiders() {
+    if (!this._config.show_riders) return [];
+    const wanted = this._wantedPerson();
+    return this._riders.filter(
+      (rider) => ["on_train", "boarding"].includes(rider.status) && rider.train && (!wanted || rider.person === wanted)
+    );
   }
 
   /** Index of the journey shown for a route: the one the user picked, else the first that is not cancelled. */
@@ -418,6 +502,8 @@ class NsTrainsCard extends HTMLElement {
     this._mapObserver?.disconnect();
     this._fitted = false;
     this._viewSet = false;
+    this._trainMarker = null;
+    this._trainShown = false;
     const showMap = this._config.show_map;
     this.shadowRoot.innerHTML = `
       <style>${STYLE}</style>
@@ -561,19 +647,98 @@ class NsTrainsCard extends HTMLElement {
       </div>`;
   }
 
+  _riderHtml(rider) {
+    const open = this._rider === rider.person;
+    const train = rider.train;
+    const onTrain = rider.status === "on_train";
+    const person = this._personHtml(rider.person) || "";
+    const late = train.delay_min > 0 ? `<span class="chip bad">+${train.delay_min} ${esc(this._t("minutes"))}</span>` : "";
+    const live = onTrain
+      ? `<span class="chip"><span class="pulse${rider.position?.live ? "" : " stale"}"></span>${esc(this._t(rider.position?.live ? "live" : "last_seen"))}</span>`
+      : "";
+    const direction = train.direction ? `${this._t("towards")} ${train.direction}` : "";
+    let lines = "";
+    if (onTrain) {
+      const next = rider.next;
+      const last = rider.last;
+      lines = `
+        ${next ? `<div class="line"><span>${esc(this._t("next_stop"))}</span><b>${esc(next.name)}</b>${this._timeHtml(next.planned_arrival, next.arrival)}${this._trackHtml(null, next.track)}</div>` : ""}
+        ${last && (!next || last.name !== next.name) ? `<div class="line"><span>${esc(this._t("final_stop"))}</span><b>${esc(last.name)}</b>${this._timeHtml(last.planned_arrival, last.arrival)}</div>` : ""}`;
+    } else if (rider.boarding) {
+      lines = `<div class="line">${esc(this._t("leaves_at", this._clock(rider.boarding.departure), rider.boarding.from))}</div>`;
+    }
+    return `
+      <div class="rider${open ? " open" : ""}" data-action="rider" data-person="${esc(rider.person)}" title="${esc(this._t("follow"))}">
+        <div class="head">
+          ${person}
+          <div class="titles">
+            <div class="what">${esc(this._t(onTrain ? "on_train" : "boarding", rider.name, train.name))}</div>
+            <div class="sub">${esc(direction)}</div>
+          </div>
+          ${late}${live}
+        </div>
+        ${lines}
+        ${open ? this._progressHtml(rider) : ""}
+      </div>`;
+  }
+
+  /** Every stop of the train: the ones behind it dimmed, the next one highlighted. */
+  _progressHtml(rider) {
+    const stops = (rider.stops || []).filter((stop) => stop.stopping);
+    if (!stops.length) return "";
+    const nextIndex = rider.next ? stops.findIndex((stop) => stop.name === rider.next.name) : stops.length;
+    return `<div class="progress">${stops
+      .map((stop, i) => {
+        const cls = i < nextIndex ? "passed" : i === nextIndex ? "next" : "";
+        return `<div class="ps ${cls}">${this._timeHtml(stop.planned_arrival || stop.planned_departure, stop.arrival || stop.departure)}<span class="dot"></span><span>${esc(stop.name)}</span>${this._trackHtml(null, stop.track)}</div>`;
+      })
+      .join("")}</div>`;
+  }
+
+  _boardsHtml() {
+    if (!this._config.show_boards || !this._boards.length) return "";
+    return `
+      <div class="boards">
+        <div class="boardhead">${esc(this._t("boards"))}</div>
+        ${this._boards.map((board) => this._boardHtml(board)).join("")}
+      </div>`;
+  }
+
+  _boardHtml(board) {
+    const rows = board.departures.slice(0, this._config.max_board);
+    const body = !board.available
+      ? `<div class="meta">${esc(this._t("unavailable"))}</div>`
+      : rows.length
+        ? rows
+            .map(
+              (d) => `
+        <div class="dep${d.cancelled ? " cancelled" : ""}">
+          ${this._timeHtml(d.planned_departure, d.departure)}
+          <span class="to">${esc(d.direction)}<small>${esc(d.name)}</small></span>
+          ${d.delay_min > 0 ? `<span class="late badge">+${d.delay_min}</span>` : "<span></span>"}
+          ${this._trackHtml(null, d.track, d.platform_changed)}
+        </div>`
+            )
+            .join("")
+        : `<div class="meta">${esc(this._t("no_departures"))}</div>`;
+    return `<div class="board"><div class="name">${esc(board.name)}</div>${body}</div>`;
+  }
+
   _renderList() {
     if (!this._list) return;
     const routes = this._visibleRoutes();
+    const riders = this._visibleRiders();
+    const ridersHtml = riders.length ? `<div class="riders">${riders.map((rider) => this._riderHtml(rider)).join("")}</div>` : "";
     const addbar = this.shadowRoot.querySelector(".addbar");
     addbar.hidden = !this._canEdit();
     addbar.innerHTML = `<button class="btn primary" data-action="add">${esc(this._t("add"))}</button>`;
     if (this._status) {
       this._list.innerHTML = `<div class="status">${esc(this._t(this._status))}</div>`;
-    } else if (!routes.length) {
+    } else if (!routes.length && !riders.length && !this._boards.length) {
       this._list.innerHTML = `<div class="status">${esc(this._t("no_routes"))}</div>`;
     } else {
       const scroll = this._list.scrollTop;
-      this._list.innerHTML = routes.map((route) => this._routeHtml(route)).join("");
+      this._list.innerHTML = ridersHtml + routes.map((route) => this._routeHtml(route)).join("") + this._boardsHtml();
       this._list.scrollTop = scroll;
     }
   }
@@ -581,8 +746,13 @@ class NsTrainsCard extends HTMLElement {
   _onClick(event) {
     const target = event.target.closest("[data-action]");
     if (!target) return;
-    const { action, route: routeId, index, key } = target.dataset;
-    if (action === "details") {
+    const { action, route: routeId, index, key, person } = target.dataset;
+    if (action === "rider") {
+      event.stopPropagation();
+      this._rider = this._rider === person ? null : person;
+      this._selected = null;
+      this._trainShown = false;
+    } else if (action === "details") {
       event.stopPropagation();
       if (this._open.has(routeId)) this._open.delete(routeId);
       else this._open.add(routeId);
@@ -603,6 +773,7 @@ class NsTrainsCard extends HTMLElement {
       return;
     } else if (action === "select") {
       this._selected = this._selected === routeId ? null : routeId;
+      this._rider = null;
     }
     this._renderList();
     this._drawRoute({ fit: true });
@@ -854,6 +1025,13 @@ class NsTrainsCard extends HTMLElement {
   /** The shown journey of the selected route, or of every visible route when none is selected. */
   _drawRoute({ fit = false } = {}) {
     if (!this._map || !this._L) return;
+    if (this._rider && this._riders.some((rider) => rider.person === this._rider && rider.stops?.length)) {
+      this._drawRider({ fit });
+      return;
+    }
+    this._rider = null;
+    this._trainMarker?.remove();
+    this._trainMarker = null;
     const L = this._L;
     this._routeLayer.clearLayers();
     const visible = this._visibleRoutes();
@@ -894,7 +1072,69 @@ class NsTrainsCard extends HTMLElement {
       this._viewSet = true;
     }
   }
+
+  /** The line of the followed train with its stops, and the train itself where it is now. */
+  _drawRider({ fit = false } = {}) {
+    const L = this._L;
+    const rider = this._riders.find((r) => r.person === this._rider);
+    this._routeLayer.clearLayers();
+    const path = rider.stops.map((stop) => [stop.lat, stop.lng]);
+    L.polyline(path, { color: "#fff", weight: 9, opacity: 0.9, lineCap: "round", interactive: false }).addTo(this._routeLayer);
+    L.polyline(path, { color: NS_BLUE, weight: 6, lineCap: "round", interactive: false }).addTo(this._routeLayer);
+    const nextName = rider.next?.name;
+    for (const stop of rider.stops.filter((s) => s.stopping)) {
+      const isNext = stop.name === nextName;
+      L.circleMarker([stop.lat, stop.lng], {
+        radius: isNext ? 9 : 5,
+        color: NS_BLUE,
+        weight: 3,
+        fillColor: isNext ? NS_BLUE : "#fff",
+        fillOpacity: 1,
+      })
+        .bindTooltip(`${esc(stop.name)} ${esc(this._clock(stop.arrival || stop.departure))}`, { direction: "top" })
+        .addTo(this._routeLayer);
+    }
+    if (rider.position) this._moveTrain([rider.position.lat, rider.position.lng]);
+    if (fit || !this._trainShown) {
+      this._trainShown = true;
+      const points = rider.position ? [...path, [rider.position.lat, rider.position.lng]] : path;
+      const bounds = L.latLngBounds(points);
+      const options = { padding: [50, 50], maxZoom: 12 };
+      if (this._viewSet) this._map.flyToBounds(bounds, { ...options, duration: 0.7 });
+      else this._map.fitBounds(bounds, options);
+      this._viewSet = true;
+    }
+  }
+
+  /** The train marker glides to its new position instead of jumping (the position comes every few seconds). */
+  _moveTrain(point) {
+    const L = this._L;
+    if (!this._trainMarker) {
+      const icon = L.divIcon({
+        className: "trainmark",
+        html: `<div class="trainicon"><svg viewBox="0 0 24 24"><path d="${TRAIN_ICON_PATH}"/></svg></div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 17],
+      });
+      this._trainMarker = L.marker(point, { icon, keyboard: false, zIndexOffset: 1000 }).addTo(this._map);
+      return;
+    }
+    // Moved by hand, frame by frame: a CSS transition would make the marker lag behind the map while zooming
+    const from = this._trainMarker.getLatLng();
+    const started = performance.now();
+    cancelAnimationFrame(this._glide);
+    const step = (now) => {
+      const f = Math.min(1, (now - started) / GLIDE_MS);
+      this._trainMarker?.setLatLng([from.lat + (point[0] - from.lat) * f, from.lng + (point[1] - from.lng) * f]);
+      if (f < 1) this._glide = requestAnimationFrame(step);
+    };
+    this._glide = requestAnimationFrame(step);
+  }
 }
+
+const GLIDE_MS = 1200;
+const TRAIN_ICON_PATH =
+  "M12,2C8,2 4,2.5 4,6V15.5A3.5,3.5 0 0,0 7.5,19L6,20.5V21H8.23L10.23,19H14L16,21H18V20.5L16.5,19A3.5,3.5 0 0,0 20,15.5V6C20,2.5 16,2 12,2M7.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,14A1.5,1.5 0 0,1 9,15.5A1.5,1.5 0 0,1 7.5,17M11,10H6V6H11V10M13,10V6H18V10H13M16.5,17A1.5,1.5 0 0,1 15,15.5A1.5,1.5 0 0,1 16.5,14A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 16.5,17Z";
 
 const EDITOR_SCHEMA = [
   { name: "show_map", selector: { boolean: {} } },
@@ -903,6 +1143,9 @@ const EDITOR_SCHEMA = [
   { name: "show_person", selector: { boolean: {} } },
   { name: "show_details", selector: { boolean: {} } },
   { name: "show_edit", selector: { boolean: {} } },
+  { name: "show_riders", selector: { boolean: {} } },
+  { name: "show_boards", selector: { boolean: {} } },
+  { name: "max_board", selector: { number: { min: 1, max: 10, step: 1, mode: "slider" } } },
   { name: "my_routes_only", selector: { boolean: {} } },
   { name: "person", selector: { entity: { domain: "person" } } },
   { name: "height", selector: { number: { min: 300, max: 1400, step: 10, mode: "slider", unit_of_measurement: "px" } } },
@@ -915,6 +1158,9 @@ const EDITOR_LABELS = {
     show_person: "Persoon bij de route tonen",
     show_details: "Reisdetails tonen (haltes, sporen, overstappen, storingen)",
     show_edit: "Routes toevoegen en aanpassen in de kaart (alleen voor beheerders)",
+    show_riders: "Tonen wie er in de trein zit, met de trein live op de kaart",
+    show_boards: "Vertrekborden van de toegevoegde stations tonen",
+    max_board: "Aantal vertrekkende treinen per bord",
     my_routes_only: "Alleen mijn routes (de persoon die bij jouw gebruiker hoort)",
     person: "Alleen routes van deze persoon (leeg = alle routes)",
     height: "Hoogte van de kaart op brede schermen",
@@ -926,6 +1172,9 @@ const EDITOR_LABELS = {
     show_person: "Show the person of the route",
     show_details: "Show journey details (stops, platforms, transfers, disruptions)",
     show_edit: "Add and edit routes in the card (admins only)",
+    show_riders: "Show who is in a train, with the train live on the map",
+    show_boards: "Show the departure boards of the stations you added",
+    max_board: "Departures per board",
     my_routes_only: "Only my routes (the person linked to your user)",
     person: "Only routes of this person (empty = all routes)",
     height: "Card height on wide screens",
@@ -938,6 +1187,9 @@ const EDITOR_DEFAULTS = {
   show_person: true,
   show_details: true,
   show_edit: true,
+  show_riders: true,
+  show_boards: true,
+  max_board: 5,
   my_routes_only: false,
   height: 520,
 };

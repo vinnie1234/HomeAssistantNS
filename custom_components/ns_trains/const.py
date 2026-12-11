@@ -49,9 +49,16 @@ WORKDAYS = WEEKDAYS[:5]
 TIME_ENTITY_DOMAINS = ["input_datetime", "sensor", "calendar", "time"]
 # A departure time stays the target this long after it has passed, then the next day takes over
 DEPARTURE_GRACE_MIN = 30
-# Defaults of the work day template: arrive by 09:00, leave at 17:30
+# Suggested times of the work day template (arrive by 09:00, leave at 17:30), which the user changes in the form
 WORKDAY_ARRIVE_TIME = "09:00:00"
 WORKDAY_LEAVE_TIME = "17:30:00"
+# Form fields of the work day step: one time, entity and offset for the way there and for the way back
+CONF_ARRIVE_TIME = "arrive_time"
+CONF_ARRIVE_ENTITY = "arrive_entity"
+CONF_ARRIVE_OFFSET = "arrive_offset"
+CONF_LEAVE_TIME = "leave_time"
+CONF_LEAVE_ENTITY = "leave_entity"
+CONF_LEAVE_OFFSET = "leave_offset"
 
 # --- Refresh ---
 # The NS allows 300 requests per 5 minutes per key
@@ -71,3 +78,33 @@ STATION_COUNTRIES = ("NL",)
 
 # --- Entities ---
 SIGNAL_READY = f"{DOMAIN}_ready"
+
+# --- Riders: who is in a train, and who is about to board one ---
+# Someone is "at a station" within this distance of it
+STATION_RADIUS_M = 300
+# A person moves with a train when a train within this distance (or twice the GPS accuracy) goes about as fast
+VEHICLE_MATCH_M = 300
+# Slower than this is walking or waiting, not riding
+MIN_RIDE_SPEED_KMH = 20
+# Someone who just arrived at a station may be about to board; someone who has been there for hours works there
+RECENT_ARRIVAL_MIN = 25
+# A departure counts as "about to board" from this long before it leaves until a few minutes after
+BOARDING_BEFORE_MIN = 12
+BOARDING_AFTER_MIN = 2
+# A train that is lost from the feed for this long (tunnel, no GPS) is still ridden
+TRAIN_HOLD_MIN = 4
+# Consecutive matches with the same train before an unexpected train counts
+MATCH_STREAK = 2
+# Habit: boarded at a station at least this often, and at least this share of the visits, means they board there
+HABIT_MIN_BOARDINGS = 2
+HABIT_MIN_SHARE = 0.5
+# Habit: this many visits with (almost) never boarding means they are there for something else
+HABIT_BLOCK_VISITS = 5
+HABIT_BLOCK_SHARE = 0.2
+# Live position of the ridden train: how often it is asked while someone watches, and otherwise
+LIVE_POLL_SECONDS = 10
+RIDER_POLL_SECONDS = 60
+VEHICLE_SEARCH_RADIUS_M = 3000
+VEHICLE_LIMIT = 50
+STORE_KEY = "ns_trains_riders"
+STORE_VERSION = 1

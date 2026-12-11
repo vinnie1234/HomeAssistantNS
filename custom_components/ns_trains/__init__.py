@@ -20,6 +20,7 @@ from .const import CONF_API_KEY, CONF_STATION, DOMAIN, SIGNAL_READY, SUBENTRY_RO
 from .coordinator import BoardCoordinator, DisruptionsCoordinator, RouteCoordinator
 from .data import NsConfigEntry, NsRuntimeData
 from .frontend import async_register_frontend
+from .rider_tracker import RiderTracker
 from .routes import route_from_data
 from .services import async_register_services
 from .stations import StationDirectory
@@ -84,6 +85,15 @@ def _track_time_entities(hass: HomeAssistant, entry: NsConfigEntry, routes: list
         entry.async_on_unload(async_track_state_change_event(hass, [entity_id], _changed))
 
 
+async def _async_start_riders(hass: HomeAssistant, entry: NsConfigEntry, runtime: NsRuntimeData) -> None:
+    """Follow the persons of the routes. Their sensors only exist when a route has a person."""
+    riders = RiderTracker(hass, runtime.client, runtime.stations, runtime.routes)
+    runtime.riders = riders
+    for stop in await riders.async_start():
+        entry.async_on_unload(stop)
+    entry.async_on_unload(riders.async_stop)
+
+
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_services(hass)
     async_register_websocket(hass)
@@ -113,6 +123,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: NsConfigEntry) -> bool:
     )
 
     _track_time_entities(hass, entry, list(runtime.routes.values()))
+    await _async_start_riders(hass, entry, runtime)
     # Adding, changing or removing a route or a station board reloads the entry
     entry.async_on_unload(entry.add_update_listener(_async_entry_updated))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
+from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import BoardCoordinator, DisruptionsCoordinator, RouteCoordinator, RouteResult
 from .data import NsConfigEntry
 from .models import Trip
+from .rider_tracker import RiderSnapshot, RiderTracker
 
 MANUFACTURER = "NS"
 NS_URL = "https://www.ns.nl"
@@ -82,3 +84,31 @@ class NsNetworkEntity(CoordinatorEntity[DisruptionsCoordinator]):
             entry_type=DeviceEntryType.SERVICE,
             configuration_url=NS_URL,
         )
+
+
+class NsRiderEntity(Entity):
+    """An entity of a person who may travel by train: it follows the rider tracker."""
+
+    _attr_has_entity_name = True
+    _attr_should_poll = False
+
+    def __init__(self, tracker: RiderTracker, person: str, key: str) -> None:
+        self._tracker = tracker
+        self._person = person
+        self._attr_unique_id = f"rider_{person}_{key}"
+        state = tracker.hass.states.get(person)
+        name = state.name if state else person.split(".", 1)[-1].replace("_", " ").title()
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, f"rider_{person}")},
+            name=f"NS {name}",
+            manufacturer=MANUFACTURER,
+            entry_type=DeviceEntryType.SERVICE,
+            configuration_url=NS_URL,
+        )
+
+    async def async_added_to_hass(self) -> None:
+        self.async_on_remove(self._tracker.async_add_listener(self.async_write_ha_state))
+
+    @property
+    def snapshot(self) -> RiderSnapshot:
+        return self._tracker.snapshot(self._person)

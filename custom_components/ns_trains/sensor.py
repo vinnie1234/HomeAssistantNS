@@ -20,10 +20,11 @@ from homeassistant.helpers.typing import StateType
 
 from .coordinator import RouteResult
 from .data import NsConfigEntry
-from .entity import NsBoardEntity, NsNetworkEntity, NsRouteEntity
+from .entity import NsBoardEntity, NsNetworkEntity, NsRiderEntity, NsRouteEntity
 from .models import Departure, Disruption, Trip
+from .riders import STATUS_AT_STATION, STATUS_BOARDING, STATUS_NONE, STATUS_ON_TRAIN
 from .routes import RouteConfig
-from .serialize import departure_to_dict, disruption_to_dict, leg_to_dict, trip_to_dict
+from .serialize import departure_to_dict, disruption_to_dict, leg_to_dict, rider_to_dict, trip_to_dict
 
 # Values the API gives for a trip's status and crowd forecast, as sensor states. Anything else is "other".
 STATUS_OPTIONS = [
@@ -206,6 +207,8 @@ async def async_setup_entry(
         )
     for subentry_id, coordinator in runtime.boards.items():
         async_add_entities([NsBoardSensor(coordinator)], config_subentry_id=subentry_id)
+    if runtime.riders:
+        async_add_entities(NsRiderSensor(runtime.riders, person) for person in runtime.riders.persons)
 
 
 class NsRouteSensor(NsRouteEntity, SensorEntity):
@@ -287,3 +290,23 @@ class NsDisruptionSensor(NsNetworkEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         return {"disruptions": [disruption_to_dict(disruption) for disruption in self._of_type]}
+
+
+class NsRiderSensor(NsRiderEntity, SensorEntity):
+    """Whether a person is in a train, about to board one, at a station or elsewhere, and which train and where."""
+
+    _attr_translation_key = "rider_status"
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = [STATUS_NONE, STATUS_AT_STATION, STATUS_BOARDING, STATUS_ON_TRAIN]
+    _unrecorded_attributes = frozenset({"previous", "next", "last", "position", "boarding", "train", "station"})
+
+    def __init__(self, tracker, person: str) -> None:
+        super().__init__(tracker, person, "status")
+
+    @property
+    def native_value(self) -> str:
+        return self.snapshot.status
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        return {**rider_to_dict(self.snapshot), "person": self._person}

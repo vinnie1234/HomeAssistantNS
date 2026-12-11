@@ -1,0 +1,72 @@
+{
+ "payload": {
+  "treinen": [
+   {
+    "treinNummer": 2756,
+    "ritId": "2756",
+    "lat": 52.08895,
+    "lng": 5.1109896,
+    "snelheid": 0.0,
+    "richting": 330.13,
+    "horizontaleNauwkeurigheid": 194.44444,
+    "type": "IC",
+    "bron": "OBIS"
+   },
+   {
+    "treinNummer": 3559,
+    "ritId": "3559",
+    "lat": 52.08907,
+    "lng": 5.109582,
+    "snelheid": 0.0,
+    "richting": 148.89,
+    "horizontaleNauwkeurigheid": 3461.111,
+    "type": "IC",
+    "bron": "OBIS"
+   },
+   {
+    "treinNummer": 3156,
+    "ritId": "3156",
+    "lat": 52.089306,
+    "lng": 5.110989,
+    "snelheid": 0.0,
+    "richting": 335.64,
+    "horizontaleNauwkeurigheid": 272.22223,
+    "type": "IC",
+    "bron": "OBIS"
+   },
+   {
+    "treinNummer": 559,
+    "ritId": "559",
+    "lat": 52.089214,
+    "lng": 5.109302,
+    "snelheid": 0.0,
+    "richting": 153.41,
+    "horizontaleNauwkeurigheid": 233.33334,
+    "type": "IC",
+    "bron": "OBIS"
+   },
+   {
+    "treinNummer": 1756,
+    "ritId": "1756",
+    "lat": 52.09007,
+    "lng": 5.109925,
+    "snelheid": 37.76,
+    "richting": 149.37,
+    "horizontaleNauwkeurigheid": 194.44444,
+    "type": "IC",
+    "bron": "OBIS"
+   },
+   {
+    "treinNummer": 4958,
+    "ritId": "4958",
+    "lat": 52.09138,
+    "lng": 5.1096296,
+    "snelheid": 0.0,
+    "richting": 149.15,
+    "horizontaleNauwkeurigheid": 622.2222,
+    "type": "SPR",
+    "bron": "OBIS"
+   }
+  ]
+ }
+}

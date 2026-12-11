@@ -1,0 +1,3374 @@
+{
+ "payload": {
+  "notes": [],
+  "productNumbers": [
+   "2756"
+  ],
+  "stops": [
+   {
+    "id": "MT_0",
+    "stop": {
+     "name": "Maastricht",
+     "lng": 5.70555543899536,
+     "lat": 50.8502769470215,
+     "countryCode": "NL",
+     "uicCode": "8400424"
+    },
+    "previousStopId": [],
+    "nextStopId": [
+     "BDE_0"
+    ],
+    "destination": "Den Helder",
+    "status": "ORIGIN",
+    "arrivals": [],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T14:57:00+0100",
+      "actualTime": "2026-12-11T14:57:54+0100",
+      "delayInSeconds": 54,
+      "plannedTrack": "1",
+      "actualTrack": "1",
+      "cancelled": false,
+      "crowdForecast": "HIGH"
+     }
+    ]
+   },
+   {
+    "id": "BDE_0",
+    "stop": {
+     "name": "Bunde",
+     "lng": 5.73666667938232,
+     "lat": 50.8969459533691,
+     "countryCode": "NL",
+     "uicCode": "8400140"
+    },
+    "previousStopId": [
+     "MT_0"
+    ],
+    "nextStopId": [
+     "BK_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "BK_0",
+    "stop": {
+     "name": "Beek-Elsloo",
+     "lng": 5.78666687011719,
+     "lat": 50.9474983215332,
+     "countryCode": "NL",
+     "uicCode": "8400096"
+    },
+    "previousStopId": [
+     "BDE_0"
+    ],
+    "nextStopId": [
+     "LUT_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "LUT_0",
+    "stop": {
+     "name": "Geleen-Lutterade",
+     "lng": 5.82472229003906,
+     "lat": 50.9755554199219,
+     "countryCode": "NL",
+     "uicCode": "8400248"
+    },
+    "previousStopId": [
+     "BK_0"
+    ],
+    "nextStopId": [
+     "STD_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "STD_0",
+    "stop": {
+     "name": "Sittard",
+     "lng": 5.85861110687256,
+     "lat": 51.0016670227051,
+     "countryCode": "NL",
+     "uicCode": "8400564"
+    },
+    "previousStopId": [
+     "LUT_0"
+    ],
+    "nextStopId": [
+     "SRN_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T15:13:00+0100",
+      "actualTime": "2026-12-11T15:13:07+0100",
+      "delayInSeconds": 7,
+      "plannedTrack": "3b",
+      "actualTrack": "3b",
+      "cancelled": false,
+      "crowdForecast": "HIGH"
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T15:16:00+0100",
+      "actualTime": "2026-12-11T15:16:16+0100",
+      "delayInSeconds": 16,
+      "plannedTrack": "3b",
+      "actualTrack": "3b",
+      "cancelled": false,
+      "crowdForecast": "HIGH"
+     }
+    ]
+   },
+   {
+    "id": "SRN_0",
+    "stop": {
+     "name": "Susteren",
+     "lng": 5.86305570602417,
+     "lat": 51.0613899230957,
+     "countryCode": "NL",
+     "uicCode": "8400582"
+    },
+    "previousStopId": [
+     "STD_0"
+    ],
+    "nextStopId": [
+     "EC_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "EC_0",
+    "stop": {
+     "name": "Echt",
+     "lng": 5.87888908386231,
+     "lat": 51.1005554199219,
+     "countryCode": "NL",
+     "uicCode": "8400195"
+    },
+    "previousStopId": [
+     "SRN_0"
+    ],
+    "nextStopId": [
+     "RM_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "RM_0",
+    "stop": {
+     "name": "Roermond",
+     "lng": 5.9941668510437,
+     "lat": 51.1930541992188,
+     "countryCode": "NL",
+     "uicCode": "8400523"
+    },
+    "previousStopId": [
+     "EC_0"
+    ],
+    "nextStopId": [
+     "WT_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T15:30:00+0100",
+      "actualTime": "2026-12-11T15:30:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "HIGH"
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T15:31:00+0100",
+      "actualTime": "2026-12-11T15:31:51+0100",
+      "delayInSeconds": 51,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "HIGH"
+     }
+    ]
+   },
+   {
+    "id": "WT_0",
+    "stop": {
+     "name": "Weert",
+     "lng": 5.70361089706421,
+     "lat": 51.2486114501953,
+     "countryCode": "NL",
+     "uicCode": "8400684"
+    },
+    "previousStopId": [
+     "RM_0"
+    ],
+    "nextStopId": [
+     "MZ_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T15:45:00+0100",
+      "actualTime": "2026-12-11T15:45:08+0100",
+      "delayInSeconds": 8,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW"
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T15:45:00+0100",
+      "actualTime": "2026-12-11T15:45:08+0100",
+      "delayInSeconds": 8,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW"
+     }
+    ]
+   },
+   {
+    "id": "MZ_0",
+    "stop": {
+     "name": "Maarheeze",
+     "lng": 5.629796,
+     "lat": 51.304986,
+     "countryCode": "NL",
+     "uicCode": "8400432"
+    },
+    "previousStopId": [
+     "WT_0"
+    ],
+    "nextStopId": [
+     "HZE_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "HZE_0",
+    "stop": {
+     "name": "Heeze",
+     "lng": 5.56944465637207,
+     "lat": 51.3849983215332,
+     "countryCode": "NL",
+     "uicCode": "8400308"
+    },
+    "previousStopId": [
+     "MZ_0"
+    ],
+    "nextStopId": [
+     "GP_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "GP_0",
+    "stop": {
+     "name": "Geldrop",
+     "lng": 5.55055570602417,
+     "lat": 51.4197235107422,
+     "countryCode": "NL",
+     "uicCode": "8400245"
+    },
+    "previousStopId": [
+     "HZE_0"
+    ],
+    "nextStopId": [
+     "EHV_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "EHV_0",
+    "stop": {
+     "name": "Eindhoven Centraal",
+     "lng": 5.48138904571533,
+     "lat": 51.4433326721191,
+     "countryCode": "NL",
+     "uicCode": "8400206"
+    },
+    "previousStopId": [
+     "GP_0"
+    ],
+    "nextStopId": [
+     "EHS_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T16:01:00+0100",
+      "actualTime": "2026-12-11T16:01:46+0100",
+      "delayInSeconds": 46,
+      "plannedTrack": "5",
+      "actualTrack": "5",
+      "cancelled": false,
+      "crowdForecast": "MEDIUM",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T16:04:00+0100",
+      "actualTime": "2026-12-11T16:06:08+0100",
+      "delayInSeconds": 128,
+      "plannedTrack": "5",
+      "actualTrack": "5",
+      "cancelled": false,
+      "crowdForecast": "MEDIUM",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "EHS_0",
+    "stop": {
+     "name": "Eindhoven Strijp-S",
+     "lng": 5.45583343505859,
+     "lat": 51.4511108398438,
+     "countryCode": "NL",
+     "uicCode": "8400196"
+    },
+    "previousStopId": [
+     "EHV_0"
+    ],
+    "nextStopId": [
+     "BET_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "BET_0",
+    "stop": {
+     "name": "Best",
+     "lng": 5.38916683197022,
+     "lat": 51.5099983215332,
+     "countryCode": "NL",
+     "uicCode": "8400112"
+    },
+    "previousStopId": [
+     "EHS_0"
+    ],
+    "nextStopId": [
+     "BTL_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "BTL_0",
+    "stop": {
+     "name": "Boxtel",
+     "lng": 5.31912,
+     "lat": 51.58433,
+     "countryCode": "NL",
+     "uicCode": "8400129"
+    },
+    "previousStopId": [
+     "BET_0"
+    ],
+    "nextStopId": [
+     "VG_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "VG_0",
+    "stop": {
+     "name": "Vught",
+     "lng": 5.29218,
+     "lat": 51.65038,
+     "countryCode": "NL",
+     "uicCode": "8400667"
+    },
+    "previousStopId": [
+     "BTL_0"
+    ],
+    "nextStopId": [
+     "HT_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "HT_0",
+    "stop": {
+     "name": "'s-Hertogenbosch",
+     "lng": 5.29362,
+     "lat": 51.69048,
+     "countryCode": "NL",
+     "uicCode": "8400319"
+    },
+    "previousStopId": [
+     "VG_0"
+    ],
+    "nextStopId": [
+     "ZBM_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T16:23:00+0100",
+      "actualTime": "2026-12-11T16:25:44+0100",
+      "delayInSeconds": 164,
+      "plannedTrack": "4b",
+      "actualTrack": "4b",
+      "cancelled": false,
+      "crowdForecast": "MEDIUM",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T16:24:00+0100",
+      "actualTime": "2026-12-11T16:27:09+0100",
+      "delayInSeconds": 189,
+      "plannedTrack": "4b",
+      "actualTrack": "4b",
+      "cancelled": false,
+      "crowdForecast": "MEDIUM",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "ZBM_0",
+    "stop": {
+     "name": "Zaltbommel",
+     "lng": 5.26333332061768,
+     "lat": 51.8088874816895,
+     "countryCode": "NL",
+     "uicCode": "8400732"
+    },
+    "previousStopId": [
+     "HT_0"
+    ],
+    "nextStopId": [
+     "GDM_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "GDM_0",
+    "stop": {
+     "name": "Geldermalsen",
+     "lng": 5.27127,
+     "lat": 51.88301,
+     "countryCode": "NL",
+     "uicCode": "8400244"
+    },
+    "previousStopId": [
+     "ZBM_0"
+    ],
+    "nextStopId": [
+     "CL_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "CL_0",
+    "stop": {
+     "name": "Culemborg",
+     "lng": 5.22694444656372,
+     "lat": 51.9466667175293,
+     "countryCode": "NL",
+     "uicCode": "8400154"
+    },
+    "previousStopId": [
+     "GDM_0"
+    ],
+    "nextStopId": [
+     "HTNC_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "HTNC_0",
+    "stop": {
+     "name": "Houten Castellum",
+     "lng": 5.17949,
+     "lat": 52.01701,
+     "countryCode": "NL",
+     "uicCode": "8400335"
+    },
+    "previousStopId": [
+     "CL_0"
+    ],
+    "nextStopId": [
+     "HTN_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "HTN_0",
+    "stop": {
+     "name": "Houten",
+     "lng": 5.16821,
+     "lat": 52.03402,
+     "countryCode": "NL",
+     "uicCode": "8400340"
+    },
+    "previousStopId": [
+     "HTNC_0"
+    ],
+    "nextStopId": [
+     "UTLN_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "UTLN_0",
+    "stop": {
+     "name": "Utrecht Lunetten",
+     "lng": 5.14416646957397,
+     "lat": 52.0655555725098,
+     "countryCode": "NL",
+     "uicCode": "8400623"
+    },
+    "previousStopId": [
+     "HTN_0"
+    ],
+    "nextStopId": [
+     "UTVR_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "UTVR_0",
+    "stop": {
+     "name": "Utrecht Vaartsche Rijn",
+     "lng": 5.121667,
+     "lat": 52.078889,
+     "countryCode": "NL",
+     "uicCode": "8400606"
+    },
+    "previousStopId": [
+     "UTLN_0"
+    ],
+    "nextStopId": [
+     "UT_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "UT_0",
+    "stop": {
+     "name": "Utrecht Centraal",
+     "lng": 5.11027765274048,
+     "lat": 52.0888900756836,
+     "countryCode": "NL",
+     "uicCode": "8400621"
+    },
+    "previousStopId": [
+     "UTVR_0"
+    ],
+    "nextStopId": [
+     "UTZL_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T16:51:00+0100",
+      "actualTime": "2026-12-11T16:52:28+0100",
+      "delayInSeconds": 88,
+      "plannedTrack": "7",
+      "actualTrack": "7",
+      "cancelled": false,
+      "crowdForecast": "HIGH",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T16:54:00+0100",
+      "actualTime": "2026-12-11T16:54:28+0100",
+      "delayInSeconds": 28,
+      "plannedTrack": "7",
+      "actualTrack": "7",
+      "cancelled": false,
+      "crowdForecast": "HIGH",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "UTZL_0",
+    "stop": {
+     "name": "Utrecht Zuilen",
+     "lng": 5.09,
+     "lat": 52.103055,
+     "countryCode": "NL",
+     "uicCode": "8400613"
+    },
+    "previousStopId": [
+     "UT_0"
+    ],
+    "nextStopId": [
+     "MAS_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "MAS_0",
+    "stop": {
+     "name": "Maarssen",
+     "lng": 5.03361129760742,
+     "lat": 52.1352767944336,
+     "countryCode": "NL",
+     "uicCode": "8400419"
+    },
+    "previousStopId": [
+     "UTZL_0"
+    ],
+    "nextStopId": [
+     "BKL_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "BKL_0",
+    "stop": {
+     "name": "Breukelen",
+     "lng": 4.9906,
+     "lat": 52.17149,
+     "countryCode": "NL",
+     "uicCode": "8400133"
+    },
+    "previousStopId": [
+     "MAS_0"
+    ],
+    "nextStopId": [
+     "AC_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "AC_0",
+    "stop": {
+     "name": "Abcoude",
+     "lng": 4.977,
+     "lat": 52.2785,
+     "countryCode": "NL",
+     "uicCode": "8400047"
+    },
+    "previousStopId": [
+     "BKL_0"
+    ],
+    "nextStopId": [
+     "ASHD_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "ASHD_0",
+    "stop": {
+     "name": "Amsterdam Holendrecht",
+     "lng": 4.95972,
+     "lat": 52.29844,
+     "countryCode": "NL",
+     "uicCode": "8400231"
+    },
+    "previousStopId": [
+     "AC_0"
+    ],
+    "nextStopId": [
+     "ASB_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "ASB_0",
+    "stop": {
+     "name": "Amsterdam Bijlmer ArenA",
+     "lng": 4.94694423675537,
+     "lat": 52.3122215270996,
+     "countryCode": "NL",
+     "uicCode": "8400074"
+    },
+    "previousStopId": [
+     "ASHD_0"
+    ],
+    "nextStopId": [
+     "DVD_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "DVD_0",
+    "stop": {
+     "name": "Duivendrecht",
+     "lng": 4.93638896942139,
+     "lat": 52.3233337402344,
+     "countryCode": "NL",
+     "uicCode": "8400194"
+    },
+    "previousStopId": [
+     "ASB_0"
+    ],
+    "nextStopId": [
+     "ASA_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "ASA_0",
+    "stop": {
+     "name": "Amsterdam Amstel",
+     "lng": 4.91777801513672,
+     "lat": 52.3466682434082,
+     "countryCode": "NL",
+     "uicCode": "8400057"
+    },
+    "previousStopId": [
+     "DVD_0"
+    ],
+    "nextStopId": [
+     "ASDM_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T17:12:00+0100",
+      "actualTime": "2026-12-11T17:12:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "1",
+      "actualTrack": "1",
+      "cancelled": false,
+      "crowdForecast": "MEDIUM",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T17:12:00+0100",
+      "actualTime": "2026-12-11T17:12:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "1",
+      "actualTrack": "1",
+      "cancelled": false,
+      "crowdForecast": "MEDIUM",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "ASDM_0",
+    "stop": {
+     "name": "Amsterdam Muiderpoort",
+     "lng": 4.93111133575439,
+     "lat": 52.3605537414551,
+     "countryCode": "NL",
+     "uicCode": "8400060"
+    },
+    "previousStopId": [
+     "ASA_0"
+    ],
+    "nextStopId": [
+     "ASD_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "ASD_0",
+    "stop": {
+     "name": "Amsterdam Centraal",
+     "lng": 4.90027761459351,
+     "lat": 52.3788871765137,
+     "countryCode": "NL",
+     "uicCode": "8400058"
+    },
+    "previousStopId": [
+     "ASDM_0"
+    ],
+    "nextStopId": [
+     "ASS_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T17:20:00+0100",
+      "actualTime": "2026-12-11T17:20:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "7",
+      "actualTrack": "7",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T17:23:00+0100",
+      "actualTime": "2026-12-11T17:23:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "7",
+      "actualTrack": "7",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "ASS_0",
+    "stop": {
+     "name": "Amsterdam Sloterdijk",
+     "lng": 4.83777761459351,
+     "lat": 52.3888893127441,
+     "countryCode": "NL",
+     "uicCode": "8400059"
+    },
+    "previousStopId": [
+     "ASD_0"
+    ],
+    "nextStopId": [
+     "ZD_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T17:28:00+0100",
+      "actualTime": "2026-12-11T17:28:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "4",
+      "actualTrack": "4",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T17:28:00+0100",
+      "actualTime": "2026-12-11T17:28:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "4",
+      "actualTrack": "4",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "ZD_0",
+    "stop": {
+     "name": "Zaandam",
+     "lng": 4.81361103057861,
+     "lat": 52.4388885498047,
+     "countryCode": "NL",
+     "uicCode": "8400731"
+    },
+    "previousStopId": [
+     "ASS_0"
+    ],
+    "nextStopId": [
+     "KZ_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T17:36:00+0100",
+      "actualTime": "2026-12-11T17:36:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T17:36:00+0100",
+      "actualTime": "2026-12-11T17:36:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "KZ_0",
+    "stop": {
+     "name": "Koog aan de Zaan",
+     "lng": 4.80555534362793,
+     "lat": 52.458610534668,
+     "countryCode": "NL",
+     "uicCode": "8400363"
+    },
+    "previousStopId": [
+     "ZD_0"
+    ],
+    "nextStopId": [
+     "ZZS_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "ZZS_0",
+    "stop": {
+     "name": "Zaandijk Zaanse Schans",
+     "lng": 4.80499982833862,
+     "lat": 52.469165802002,
+     "countryCode": "NL",
+     "uicCode": "8400364"
+    },
+    "previousStopId": [
+     "KZ_0"
+    ],
+    "nextStopId": [
+     "WM_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "WM_0",
+    "stop": {
+     "name": "Wormerveer",
+     "lng": 4.79222202301025,
+     "lat": 52.4891662597656,
+     "countryCode": "NL",
+     "uicCode": "8400707"
+    },
+    "previousStopId": [
+     "ZZS_0"
+    ],
+    "nextStopId": [
+     "KMA_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "KMA_0",
+    "stop": {
+     "name": "Krommenie-Assendelft",
+     "lng": 4.75417,
+     "lat": 52.49511,
+     "countryCode": "NL",
+     "uicCode": "8400368"
+    },
+    "previousStopId": [
+     "WM_0"
+    ],
+    "nextStopId": [
+     "UTG_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "UTG_0",
+    "stop": {
+     "name": "Uitgeest",
+     "lng": 4.70166683197022,
+     "lat": 52.5216674804687,
+     "countryCode": "NL",
+     "uicCode": "8400615"
+    },
+    "previousStopId": [
+     "KMA_0"
+    ],
+    "nextStopId": [
+     "CAS_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "CAS_0",
+    "stop": {
+     "name": "Castricum",
+     "lng": 4.65861129760742,
+     "lat": 52.5458335876465,
+     "countryCode": "NL",
+     "uicCode": "8400151"
+    },
+    "previousStopId": [
+     "UTG_0"
+    ],
+    "nextStopId": [
+     "HLO_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T17:50:00+0100",
+      "actualTime": "2026-12-11T17:50:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "1",
+      "actualTrack": "1",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T17:50:00+0100",
+      "actualTime": "2026-12-11T17:50:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "1",
+      "actualTrack": "1",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727",
+       "9585"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 941,
+     "numberOfParts": 10,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "destination": {
+        "name": "Den Helder",
+        "lng": 4.76111125946045,
+        "lat": 52.9552764892578,
+        "countryCode": "NL",
+        "uicCode": "8400311"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      },
+      {
+       "stockIdentifier": "9585",
+       "destination": {
+        "name": "Alkmaar",
+        "lng": 4.73972225189209,
+        "lat": 52.6377792358398,
+        "countryCode": "NL",
+        "uicCode": "8400050"
+       },
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_4.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "HLO_0",
+    "stop": {
+     "name": "Heiloo",
+     "lng": 4.70055532455444,
+     "lat": 52.5994453430176,
+     "countryCode": "NL",
+     "uicCode": "8400309"
+    },
+    "previousStopId": [
+     "CAS_0"
+    ],
+    "nextStopId": [
+     "AMR_0"
+    ],
+    "status": "PASSING",
+    "arrivals": [],
+    "departures": []
+   },
+   {
+    "id": "AMR_0",
+    "stop": {
+     "name": "Alkmaar",
+     "lng": 4.73972225189209,
+     "lat": 52.6377792358398,
+     "countryCode": "NL",
+     "uicCode": "8400050"
+    },
+    "previousStopId": [
+     "HLO_0"
+    ],
+    "nextStopId": [
+     "AMRN_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T17:59:00+0100",
+      "actualTime": "2026-12-11T17:59:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "3",
+      "actualTrack": "3",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:06:00+0100",
+      "actualTime": "2026-12-11T18:06:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "3",
+      "actualTrack": "3",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 567,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 567,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "AMRN_0",
+    "stop": {
+     "name": "Alkmaar Noord",
+     "lng": 4.76416683197022,
+     "lat": 52.6438903808594,
+     "countryCode": "NL",
+     "uicCode": "8400052"
+    },
+    "previousStopId": [
+     "AMR_0"
+    ],
+    "nextStopId": [
+     "HWD_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:09:00+0100",
+      "actualTime": "2026-12-11T18:09:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:09:00+0100",
+      "actualTime": "2026-12-11T18:09:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 567,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 567,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "HWD_0",
+    "stop": {
+     "name": "Heerhugowaard",
+     "lng": 4.82277774810791,
+     "lat": 52.6697235107422,
+     "countryCode": "NL",
+     "uicCode": "8400306"
+    },
+    "previousStopId": [
+     "AMRN_0"
+    ],
+    "nextStopId": [
+     "SGN_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:14:00+0100",
+      "actualTime": "2026-12-11T18:14:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:14:00+0100",
+      "actualTime": "2026-12-11T18:14:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "8727"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 567,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 567,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "8727",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS",
+        "STROOM"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virmm2_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "SGN_0",
+    "stop": {
+     "name": "Schagen",
+     "lng": 4.80527782440186,
+     "lat": 52.7844429016113,
+     "countryCode": "NL",
+     "uicCode": "8400549"
+    },
+    "previousStopId": [
+     "HWD_0"
+    ],
+    "nextStopId": [
+     "ANA_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:24:00+0100",
+      "actualTime": "2026-12-11T18:24:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "3",
+      "actualTrack": "3",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "0"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:24:00+0100",
+      "actualTime": "2026-12-11T18:24:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "3",
+      "actualTrack": "3",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "0"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 598,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "0",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 598,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "0",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "ANA_0",
+    "stop": {
+     "name": "Anna Paulowna",
+     "lng": 4.81111097335815,
+     "lat": 52.8672218322754,
+     "countryCode": "NL",
+     "uicCode": "8400065"
+    },
+    "previousStopId": [
+     "SGN_0"
+    ],
+    "nextStopId": [
+     "HDRZ_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:31:00+0100",
+      "actualTime": "2026-12-11T18:31:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "0"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:31:00+0100",
+      "actualTime": "2026-12-11T18:31:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "0"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 598,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "0",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 598,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "0",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "HDRZ_0",
+    "stop": {
+     "name": "Den Helder Zuid",
+     "lng": 4.76416683197022,
+     "lat": 52.9324989318848,
+     "countryCode": "NL",
+     "uicCode": "8400303"
+    },
+    "previousStopId": [
+     "ANA_0"
+    ],
+    "nextStopId": [
+     "HDR_0"
+    ],
+    "destination": "Den Helder",
+    "status": "STOP",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:37:00+0100",
+      "actualTime": "2026-12-11T18:37:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "0"
+      ]
+     }
+    ],
+    "departures": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:38:00+0100",
+      "actualTime": "2026-12-11T18:38:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "2",
+      "actualTrack": "2",
+      "cancelled": false,
+      "crowdForecast": "LOW",
+      "stockIdentifiers": [
+       "0"
+      ]
+     }
+    ],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 598,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "0",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 598,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "0",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   },
+   {
+    "id": "HDR_0",
+    "stop": {
+     "name": "Den Helder",
+     "lng": 4.76111125946045,
+     "lat": 52.9552764892578,
+     "countryCode": "NL",
+     "uicCode": "8400311"
+    },
+    "previousStopId": [
+     "HDRZ_0"
+    ],
+    "nextStopId": [],
+    "destination": "Den Helder",
+    "status": "DESTINATION",
+    "arrivals": [
+     {
+      "product": {
+       "number": "2756",
+       "categoryCode": "IC",
+       "shortCategoryName": "Intercity",
+       "longCategoryName": "Intercity",
+       "operatorCode": "NS",
+       "operatorName": "NS",
+       "type": "TRAIN"
+      },
+      "origin": {
+       "name": "Maastricht",
+       "lng": 5.70555543899536,
+       "lat": 50.8502769470215,
+       "countryCode": "NL",
+       "uicCode": "8400424"
+      },
+      "destination": {
+       "name": "Den Helder",
+       "lng": 4.76111125946045,
+       "lat": 52.9552764892578,
+       "countryCode": "NL",
+       "uicCode": "8400311"
+      },
+      "plannedTime": "2026-12-11T18:42:00+0100",
+      "actualTime": "2026-12-11T18:42:00+0100",
+      "delayInSeconds": 0,
+      "plannedTrack": "3",
+      "actualTrack": "3",
+      "cancelled": false,
+      "crowdForecast": "UNKNOWN",
+      "stockIdentifiers": [
+       "0"
+      ]
+     }
+    ],
+    "departures": [],
+    "actualStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 598,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "0",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "plannedStock": {
+     "trainType": "VIRM",
+     "numberOfSeats": 598,
+     "numberOfParts": 6,
+     "trainParts": [
+      {
+       "stockIdentifier": "0",
+       "facilities": [
+        "WIFI",
+        "TOILET",
+        "STILTE",
+        "FIETS"
+       ],
+       "image": {
+        "uri": "https://vt.ns-mlab.nl/v1/images/virm_6.png"
+       }
+      }
+     ],
+     "hasSignificantChange": false
+    },
+    "platformFeatures": [],
+    "coachCrowdForecast": []
+   }
+  ],
+  "allowCrowdReporting": true,
+  "source": "PPV"
+ }
+}

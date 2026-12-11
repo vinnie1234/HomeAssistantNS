@@ -13,11 +13,14 @@ Dit is een onofficieel project. Het is niet gemaakt, goedgekeurd of ondersteund 
 - **Route koppelen aan een persoon.** De entiteiten dragen de naam en de kaart toont de foto.
 - **Tijd per route:** live (de eerstvolgende treinen), of plannen op een vertrek- of aankomsttijd. De tijd kan een
   `input_datetime`-, `time`-, `calendar`- of timestamp-entiteit volgen, met een afwijking, en alleen op gekozen dagen.
-- **Werkdag-sjabloon:** in één stap een ochtendroute (om 09:00 aankomen) en een avondroute terug (om 17:30 vertrekken),
-  maandag t/m vrijdag. Beide zijn daarna aan te passen.
+- **Werkdag-sjabloon:** in één stap een route naar je werk (aankomen om een tijd) en een route terug (vertrekken om een
+  tijd). Je kiest zelf beide tijden en de dagen (maandag t/m vrijdag is voorgesteld), en elke kant kan een entiteit volgen
+  in plaats van een vaste tijd, bijvoorbeeld het begin van een dienst. Beide routes zijn daarna aan te passen.
 - **Terugroute:** vink "ook de terugroute toevoegen" aan en de omgekeerde route wordt aangemaakt.
 - **Sensoren per route:** vertrek, aankomst, reistijd, vertraging, overstappen, spoor, status, drukte en de lijst met
   volgende treinen; binaire sensoren voor "verstoord" en "spoor gewijzigd".
+- **Wie er in de trein zit.** Voor elke persoon met een route weet de integratie of diegene in de trein zit, gaat instappen, op
+  een station is of elders, en welke trein, welke kant op en waar die is. Zie [Wie zit er in de trein](#wie-zit-er-in-de-trein).
 - **Vertrekborden** voor een station en **netwerksensoren** voor verstoringen, werkzaamheden en calamiteiten.
 - **Lovelace-kaart** met de volgende reis, de reizen daarna, een stap-voor-stap weergave met haltes en sporen, een
   kaart, en routes aanpassen direct in de kaart.
@@ -72,6 +75,24 @@ height: 520            # hoogte in px op brede schermen
 
 Tik op een route om hem op de kaart te zien, tik op een volgende reis om die te bekijken in plaats van de eerste.
 De kaart gebruikt Esri-tegels (geen sleutel nodig) en Leaflet.
+
+## Wie zit er in de trein
+
+Personen met een route krijgen een sensor **Trein** (`none`, `at_station`, `boarding`, `on_train`) en een binaire sensor **In de trein**.
+De attributen noemen de trein, de richting, de vorige en volgende halte met tijd en spoor, het eindstation en de vertraging.
+
+Zo beslist de integratie, met de locatie van de `person`-entiteit (de Companion-app) en de live treinposities van de NS:
+
+- **In de trein:** de telefoon beweegt mee met een live trein: binnen een paar honderd meter en op treinsnelheid. Een trein van een
+  eigen route telt direct; elke andere trein na twee keer achter elkaar, zodat een auto naast het spoor niet meetelt. Een trein die uit
+  de feed valt (tunnel) wordt nog een paar minuten gevolgd.
+- **Gaat instappen:** de persoon is op een station, er vertrekt binnen enkele minuten een trein van een van hun routes vanaf dat
+  station, en ze zijn net aangekomen of stappen daar meestal in. Wie op een station werkt is er uren en stapt er nooit in: die blijft
+  `at_station`. De integratie leert dit per persoon en station uit eerdere bezoeken (bewaard in de opslag van Home Assistant).
+- Live posities worden alleen gevraagd als iemand als een trein beweegt, en elke paar seconden zolang een kaart met de trein open
+  wordt bekeken.
+
+De kaart toont bovenaan wie er in de trein zit; tik op iemand om de trein live op de kaart te volgen, met alle haltes.
 
 ## Services
 

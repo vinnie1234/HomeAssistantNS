@@ -32,10 +32,10 @@ from .const import (
     TIMINGS,
     WEEKDAYS,
 )
-from .coordinator import RouteCoordinator
+from .coordinator import BoardCoordinator, RouteCoordinator
 from .data import NsConfigEntry, loaded_entry
 from .routes import edited_route_data
-from .serialize import trip_to_dict
+from .serialize import departure_to_dict, rider_to_dict, trip_to_dict
 from .stations import search_stations
 
 STATION_SEARCH_LIMIT = 8
@@ -91,8 +91,34 @@ def next_index(result) -> int | None:
     return next((index for index, trip in enumerate(result.upcoming) if not trip.cancelled), None)
 
 
-def entry_payload(entry: NsConfigEntry) -> dict[str, Any]:
-    return {"routes": [route_payload(coordinator) for coordinator in entry.runtime_data.routes.values()]}
+def board_payload(board_id: str, coordinator: BoardCoordinator) -> dict[str, Any]:
+    """One station's departure board as the card needs it."""
+    return {
+        "id": board_id,
+        "code": coordinator.station_code,
+        "name": coordinator.station_name,
+        "available": coordinator.last_update_success and coordinator.data is not None,
+        "departures": [departure_to_dict(departure) for departure in coordinator.data or ()],
+    }
+
+
+def rider_payload(hass: HomeAssistant, snapshot) -> dict[str, Any]:
+    """One person who travels by train: who they are and everything the card shows of their ride."""
+    state = hass.states.get(snapshot.person)
+    return {
+        **rider_to_dict(snapshot, with_stops=True),
+        "name": state.name if state else snapshot.person,
+        "picture": state.attributes.get("entity_picture") if state else None,
+    }
+
+
+def entry_payload(hass: HomeAssistant, entry: NsConfigEntry) -> dict[str, Any]:
+    runtime = entry.runtime_data
+    return {
+        "routes": [route_payload(coordinator) for coordinator in runtime.routes.values()],
+        "boards": [board_payload(board_id, coordinator) for board_id, coordinator in runtime.boards.items()],
+        "riders": [rider_payload(hass, snapshot) for snapshot in runtime.riders.snapshots] if runtime.riders else [],
+    }
 
 
 @callback
@@ -200,10 +226,15 @@ def ws_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConnection
 
         @callback
         def _send() -> None:
-            connection.send_message(websocket_api.event_message(msg["id"], entry_payload(entry)))
+            connection.send_message(websocket_api.event_message(msg["id"], entry_payload(hass, entry)))
 
-        for coordinator in entry.runtime_data.routes.values():
+        runtime = entry.runtime_data
+        for coordinator in (*runtime.routes.values(), *runtime.boards.values()):
             unsubscribe_coordinators.append(coordinator.async_add_listener(_send))
+        if riders := entry.runtime_data.riders:
+            unsubscribe_coordinators.append(riders.async_add_listener(_send))
+            # While the card is open the ridden train's position is asked every few seconds
+            unsubscribe_coordinators.append(riders.async_watch())
         _send()
 
     unsubscribe_signal = async_dispatcher_connect(hass, SIGNAL_READY, _attach)

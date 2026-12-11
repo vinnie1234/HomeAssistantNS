@@ -210,3 +210,79 @@ class Disruption:
     cause: str | None
     situation: str | None
     expected_duration: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class Vehicle:
+    """A train as the live position feed reports it."""
+
+    number: str
+    lat: float
+    lng: float
+    speed_kmh: float
+    bearing: float | None
+    category: str | None
+    accuracy_m: float | None
+
+
+@dataclass(frozen=True, slots=True)
+class JourneyStop:
+    """A station on the way of one train: a stop, or a station it passes without stopping."""
+
+    name: str
+    uic_code: str | None
+    lat: float
+    lng: float
+    stopping: bool
+    planned_arrival: datetime | None
+    actual_arrival: datetime | None
+    planned_departure: datetime | None
+    actual_departure: datetime | None
+    planned_track: str | None
+    actual_track: str | None
+    cancelled: bool
+
+    @property
+    def arrival(self) -> datetime | None:
+        return self.actual_arrival or self.planned_arrival
+
+    @property
+    def departure(self) -> datetime | None:
+        return self.actual_departure or self.planned_departure
+
+    @property
+    def track(self) -> str | None:
+        return self.actual_track or self.planned_track
+
+    @property
+    def delay_min(self) -> int:
+        """Delay at this stop, from its arrival when it has one, else its departure."""
+        planned = self.planned_arrival or self.planned_departure
+        actual = self.actual_arrival or self.actual_departure
+        if planned is None or actual is None:
+            return 0
+        return max(0, round((actual - planned).total_seconds() / 60))
+
+
+@dataclass(frozen=True, slots=True)
+class Journey:
+    """One train from its first to its last station, with every station on the way in order."""
+
+    number: str
+    category: str | None
+    category_name: str | None
+    destination: str | None
+    stops: tuple[JourneyStop, ...]
+
+    @property
+    def name(self) -> str:
+        return f"{self.category} {self.number}" if self.category else self.number
+
+    @property
+    def stopping_stops(self) -> tuple[JourneyStop, ...]:
+        return tuple(stop for stop in self.stops if stop.stopping)
+
+    @property
+    def path(self) -> tuple[tuple[float, float], ...]:
+        """The line of the train as points, from every station it passes."""
+        return tuple((stop.lat, stop.lng) for stop in self.stops)

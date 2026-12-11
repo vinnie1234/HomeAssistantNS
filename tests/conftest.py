@@ -26,6 +26,7 @@ from custom_components.ns_trains.const import (
 from custom_components.ns_trains.parsing import (
     parse_departures,
     parse_disruptions,
+    parse_journey,
     parse_stations,
     parse_trip,
     parse_trips,
@@ -55,6 +56,8 @@ def mock_client() -> Generator[Any]:
     client.async_trip = AsyncMock(return_value=parse_trip(load_fixture_json("trip.json")))
     client.async_departures = AsyncMock(return_value=parse_departures(load_fixture_json("departures.json")))
     client.async_disruptions = AsyncMock(return_value=parse_disruptions(load_fixture_json("disruptions.json")))
+    client.async_vehicles = AsyncMock(return_value=[])
+    client.async_journey = AsyncMock(return_value=parse_journey(load_fixture_json("journey.json")))
     with (
         patch("custom_components.ns_trains.NsClient", return_value=client),
         patch("custom_components.ns_trains.config_flow.NsClient", return_value=client),

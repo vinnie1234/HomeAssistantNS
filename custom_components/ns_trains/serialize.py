@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from .models import Departure, Disruption, Leg, Stop, Trip
+from .models import Departure, Disruption, JourneyStop, Leg, Stop, Trip
+
+if TYPE_CHECKING:
+    from .rider_tracker import RiderSnapshot
 
 JsonObject = dict[str, Any]
 
@@ -111,3 +114,77 @@ def disruption_to_dict(disruption: Disruption) -> JsonObject:
         "start": _iso(disruption.start),
         "end": _iso(disruption.end),
     }
+
+
+def journey_stop_to_dict(stop: JourneyStop) -> JsonObject:
+    return {
+        "name": stop.name,
+        "lat": stop.lat,
+        "lng": stop.lng,
+        "stopping": stop.stopping,
+        "arrival": _iso(stop.arrival),
+        "departure": _iso(stop.departure),
+        "planned_arrival": _iso(stop.planned_arrival),
+        "planned_departure": _iso(stop.planned_departure),
+        "track": stop.track,
+        "delay_min": stop.delay_min,
+        "cancelled": stop.cancelled,
+    }
+
+
+def _train_of(snapshot: RiderSnapshot) -> JsonObject | None:
+    """The train a person is in or about to board, from the best source known."""
+    assessment, journey = snapshot.assessment, snapshot.journey
+    if not assessment.train_number:
+        return None
+    progress = snapshot.progress
+    stop = (progress.next or progress.previous) if progress else None
+    name = journey.name if journey else assessment.planned.name if assessment.planned else assessment.train_number
+    return {
+        "number": assessment.train_number,
+        "name": name,
+        "category": journey.category if journey else None,
+        "direction": journey.destination if journey else assessment.planned.to_name if assessment.planned else None,
+        "delay_min": stop.delay_min if stop else 0,
+    }
+
+
+def rider_to_dict(snapshot: RiderSnapshot, *, with_stops: bool = False) -> JsonObject:
+    """What is known of one rider, for the entity attributes (short) and the card (with the stops of the journey)."""
+    assessment, progress = snapshot.assessment, snapshot.progress
+    station = assessment.station
+    vehicle = assessment.vehicle
+    planned = assessment.planned
+    data: JsonObject = {
+        "person": snapshot.person,
+        "status": assessment.status,
+        "station": {"code": station.code, "name": station.name} if station else None,
+        "train": _train_of(snapshot),
+        "position": (
+            {
+                "lat": snapshot.position[0],
+                "lng": snapshot.position[1],
+                "speed_kmh": round(vehicle.speed_kmh) if vehicle else None,
+                "bearing": vehicle.bearing if vehicle else None,
+                "live": snapshot.live,
+            }
+            if snapshot.position
+            else None
+        ),
+        "previous": journey_stop_to_dict(progress.previous) if progress and progress.previous else None,
+        "next": journey_stop_to_dict(progress.next) if progress and progress.next else None,
+        "last": journey_stop_to_dict(progress.last) if progress else None,
+        "boarding": (
+            {
+                "from": planned.from_name,
+                "to": planned.to_name,
+                "departure": _iso(planned.departure),
+            }
+            if planned and assessment.status == "boarding"
+            else None
+        ),
+        "updated": _iso(snapshot.updated),
+    }
+    if with_stops:
+        data["stops"] = [journey_stop_to_dict(stop) for stop in snapshot.journey.stops] if snapshot.journey else []
+    return data

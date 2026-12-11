@@ -64,9 +64,27 @@
         },
         "timing": {
           "title": "Wanneer reis je",
-          "description": "Live toont de eerstvolgende treinen vanaf nu. Een werkdag voegt beide kanten toe: heen aankomen om {arrive}, terug vertrekken om {leave}, maandag tot en met vrijdag.",
+          "description": "Live toont de eerstvolgende treinen vanaf nu. Een werkdag voegt beide kanten toe, standaard maandag tot en met vrijdag: heen aankomen om een tijd, terug vertrekken om een tijd. Je kiest de tijden in de volgende stap.",
           "data": {
             "timing": "Wanneer reis je"
+          }
+        },
+        "workday": {
+          "title": "Werktijden",
+          "description": "Stel in wanneer je op werk aankomt en wanneer je weggaat. Elke kant heeft een vaste tijd, of de tijd van een entiteit, bijvoorbeeld het begin van een dienst of een agenda. Met een entiteit wordt haar tijd gebruikt en wordt de vaste tijd genegeerd. De afwijking verschuift de tijd: -10 betekent 10 minuten eerder.",
+          "data": {
+            "arrive_time": "Aankomen om (vaste tijd)",
+            "arrive_entity": "Aankomen om (tijd van een entiteit, optioneel)",
+            "arrive_offset": "Afwijking heen (minuten)",
+            "leave_time": "Vertrekken om (vaste tijd)",
+            "leave_entity": "Vertrekken om (tijd van een entiteit, optioneel)",
+            "leave_offset": "Afwijking terug (minuten)",
+            "weekdays": "Werkdagen"
+          },
+          "data_description": {
+            "arrive_entity": "Invoer datum/tijd, tijd, tijdstempelsensor of agenda. Laat leeg om de vaste tijd te gebruiken.",
+            "leave_entity": "Invoer datum/tijd, tijd, tijdstempelsensor of agenda. Laat leeg om de vaste tijd te gebruiken.",
+            "weekdays": "Alleen bij een vaste tijd: de routes plannen voor de eerstvolgende van deze dagen."
           }
         },
         "time": {
@@ -128,7 +146,7 @@
         "now": "Live: de eerstvolgende treinen vanaf nu",
         "departure": "Vertrekken om een bepaalde tijd",
         "arrival": "Aankomen om een bepaalde tijd",
-        "workday": "Werkdag: heen en terug, maandag tot en met vrijdag"
+        "workday": "Werkdag: heen en terug"
       }
     },
     "weekdays": {
@@ -202,6 +220,15 @@
       },
       "calamities": {
         "name": "Calamiteiten"
+      },
+      "rider_status": {
+        "name": "Trein",
+        "state": {
+          "none": "Niet onderweg",
+          "at_station": "Op een station",
+          "boarding": "Gaat instappen",
+          "on_train": "In de trein"
+        }
       }
     },
     "binary_sensor": {
@@ -210,6 +237,9 @@
       },
       "platform_changed": {
         "name": "Spoorwijziging"
+      },
+      "on_train": {
+        "name": "In de trein"
       }
     }
   },

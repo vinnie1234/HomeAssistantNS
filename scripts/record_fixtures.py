@@ -78,6 +78,17 @@ def main() -> None:
 
     save("disruptions.json", get(key, "disruptions/v3", isActive="true")[:3])
     save("station_disruptions.json", get(key, "disruptions/v3/station/UT")[:2])
+    record_live_fixtures(key)
+
+
+def record_live_fixtures(key: str) -> None:
+    """Trains near Utrecht (live positions) and the journey of one of the departures there."""
+    vehicles = get(
+        key, "virtual-train-api/api/vehicle", lat="52.0889", lng="5.1103", radius="4000", limit="6", features="trein"
+    )
+    save("vehicles.json", vehicles)
+    train = get(key, "reisinformatie-api/api/v2/departures", station="UT", maxJourneys="1")["payload"]["departures"][0]
+    save("journey.json", get(key, "reisinformatie-api/api/v2/journey", train=train["product"]["number"]))
 
 
 if __name__ == "__main__":

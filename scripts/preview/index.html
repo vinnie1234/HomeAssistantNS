@@ -29,6 +29,7 @@
         themes: { darkMode: false },
         states: {
           "person.vincent": { entity_id: "person.vincent", state: "home", attributes: { friendly_name: "Vincent", user_id: "u1" } },
+          "person.carleen": { entity_id: "person.carleen", state: "not_home", attributes: { friendly_name: "Carleen" } },
           "person.anna": { entity_id: "person.anna", state: "home", attributes: { friendly_name: "Anna" } },
           "input_datetime.leave": { entity_id: "input_datetime.leave", state: "08:00:00", attributes: { friendly_name: "Leave time" } },
         },
@@ -42,6 +43,19 @@
         connection: {
           subscribeMessage: async (callback) => {
             setTimeout(() => callback(payload), 0);
+            // ?live=1 lets the first rider's train drive along its stops, like the integration's live feed
+            if (params.get("live") === "1" && payload.riders[0]) {
+              const rider = payload.riders[0];
+              const path = rider.stops.map((s) => [s.lat, s.lng]);
+              let t = 0;
+              const timer = setInterval(() => {
+                t = (t + 0.15) % (path.length - 1);
+                const i = Math.floor(t), f = t - i;
+                rider.position = { ...rider.position, lat: path[i][0] + (path[i + 1][0] - path[i][0]) * f, lng: path[i][1] + (path[i + 1][1] - path[i][1]) * f, live: true };
+                callback(payload);
+              }, 1500);
+              return () => clearInterval(timer);
+            }
             return () => {};
           },
         },

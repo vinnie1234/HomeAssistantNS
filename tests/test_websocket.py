@@ -187,3 +187,37 @@ def test_a_new_route_gets_the_station_names() -> None:
     data = edited_route_data(None, {CONF_NAME: "A", "from_station": "UT", "to_station": "ASD"}, "Utrecht", "Amsterdam")
 
     assert (data["from_name"], data["to_name"]) == ("Utrecht", "Amsterdam")
+
+
+async def test_the_feed_has_the_departure_boards(hass: HomeAssistant, mock_client) -> None:
+    from custom_components.ns_trains.websocket import entry_payload
+
+    entry = await setup_entry(hass, routes=[route_data()], stations=["UT"])
+
+    [board] = entry_payload(hass, entry)["boards"]
+
+    assert (board["code"], board["name"]) == ("UT", "Utrecht Centraal")
+    assert board["available"] is True
+    assert len(board["departures"]) == 5
+    assert {"departure", "direction", "track", "delay_min"} <= board["departures"][0].keys()
+
+
+async def test_the_feed_has_the_riders_with_their_journey(hass: HomeAssistant, mock_client, freezer) -> None:
+    from custom_components.ns_trains.websocket import entry_payload
+
+    from .test_rider_tracker import ONE_KM_NORTH, UTRECHT, a_train, move_to, start
+
+    entry = await start(hass, ONE_KM_NORTH, freezer)
+    await move_to(hass, UTRECHT, freezer, minutes=10)
+    train = hass.states.get("sensor.ns_vincent_train").attributes["train"]["number"]
+    mock_client.async_vehicles.return_value = [a_train(ONE_KM_NORTH, train)]
+    await move_to(hass, ONE_KM_NORTH, freezer, minutes=2)
+
+    [rider] = entry_payload(hass, entry)["riders"]
+
+    assert rider["name"] == "Vincent"
+    assert rider["status"] == "on_train"
+    assert rider["train"]["number"] == train
+    assert rider["position"]["live"] is True
+    assert len(rider["stops"]) > 2 and {"lat", "lng", "stopping"} <= rider["stops"][0].keys()
+    assert rider["next"]["name"] and rider["last"]["name"]

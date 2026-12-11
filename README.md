@@ -13,11 +13,14 @@ This is an unofficial project. It is not made, endorsed or supported by NS.
 - **Link a route to a person.** The entities carry the person's name and the card shows their picture.
 - **Timing per route:** live (the next trains), or plan around a departure or arrival time you set. The time can follow an
   `input_datetime`, `time`, `calendar` or timestamp entity, with an offset, and only on the weekdays you choose.
-- **Work day template:** one step makes a morning route (arrive at 09:00) and an evening route back (leave at 17:30),
-  Monday to Friday. Both stay editable afterwards.
+- **Work day template:** one step makes a route to work (arrive by a time) and a route back (leave at a time). You choose
+  both times and the days (Monday to Friday is suggested), and each way can follow an entity instead of a fixed time, for
+  example the start of a shift. Both routes stay editable afterwards.
 - **Return route:** tick "also add the return route" and the reverse route is created for you.
 - **Sensors per route:** departure, arrival, travel time, delay, transfers, platform, status, crowdedness and the
   list of the next trains; binary sensors for "disrupted" and "platform changed".
+- **Who is on the train.** For every person with a route the integration knows whether they are in a train, about to board
+  one, at a station, or elsewhere, and which train, which way it goes and where it is. See [Who is on the train](#who-is-on-the-train).
 - **Departure boards** for a station, and **network sensors** for disruptions, maintenance and calamities.
 - **Lovelace card** with the next journey, the following journeys, a step by step view with stops and platforms, a map,
   and route editing straight from the card.
@@ -71,6 +74,24 @@ height: 520            # height in px on wide screens
 
 Tap a route to see it on the map, tap a following journey to look at it instead of the next one.
 The map uses Esri tiles (no key needed) and Leaflet.
+
+## Who is on the train
+
+Persons that have a route get a sensor **Train** (`none`, `at_station`, `boarding`, `on_train`) and a binary sensor **In a train**.
+The attributes name the train, its direction, the previous and next stop with times and platform, the final stop and the delay.
+
+How it decides, using the location of the `person` entity (the Companion app) and the live train positions of the NS:
+
+- **In a train:** the phone moves along with a live train: within a few hundred meters and at a train-like speed. A train of the
+  person's own routes counts at once; any other train after two matches in a row, so a car next to the track does not count. A train
+  that drops out of the feed (tunnel) is still ridden for a few minutes.
+- **About to board:** the person is at a station and a train of one of their routes leaves from there within minutes, and they just
+  arrived or usually board there. Someone who works at a station is there for hours and never boards: they stay `at_station`.
+  The integration learns this per person and station from earlier visits (kept in Home Assistant storage).
+- Live positions are asked only when a person moves like a train, and every few seconds while a card with the train open is
+  being watched.
+
+The card shows the people who are in a train on top; tap one to follow the train live on the map with all its stops.
 
 ## Services
 

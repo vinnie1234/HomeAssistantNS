@@ -64,9 +64,27 @@
         },
         "timing": {
           "title": "When to travel",
-          "description": "Live shows the next trains from now. A work day adds both ways: arrive by {arrive} on the way there, leave at {leave} on the way back, Monday to Friday.",
+          "description": "Live shows the next trains from now. A work day adds both ways, Monday to Friday by default: arrive by a time on the way there and leave at a time on the way back. You choose the times in the next step.",
           "data": {
             "timing": "When to travel"
+          }
+        },
+        "workday": {
+          "title": "Work day times",
+          "description": "Set when you arrive at work and when you leave. Each way has a fixed time, or the time of an entity, for example the start of a shift or a calendar. With an entity its time is used and the fixed time is ignored. The offset moves the time: -10 means 10 minutes earlier.",
+          "data": {
+            "arrive_time": "Arrive by (fixed time)",
+            "arrive_entity": "Arrive by (time from an entity, optional)",
+            "arrive_offset": "Arrive offset (minutes)",
+            "leave_time": "Leave at (fixed time)",
+            "leave_entity": "Leave at (time from an entity, optional)",
+            "leave_offset": "Leave offset (minutes)",
+            "weekdays": "Work days"
+          },
+          "data_description": {
+            "arrive_entity": "Input date/time, time, timestamp sensor or calendar. Leave empty to use the fixed time.",
+            "leave_entity": "Input date/time, time, timestamp sensor or calendar. Leave empty to use the fixed time.",
+            "weekdays": "Only used with a fixed time: the routes plan for the next of these days."
           }
         },
         "time": {
@@ -128,7 +146,7 @@
         "now": "Live: the next trains from now",
         "departure": "Leave at a certain time",
         "arrival": "Arrive by a certain time",
-        "workday": "Work day: both ways, Monday to Friday"
+        "workday": "Work day: both ways"
       }
     },
     "weekdays": {
@@ -202,6 +220,15 @@
       },
       "calamities": {
         "name": "Calamities"
+      },
+      "rider_status": {
+        "name": "Train",
+        "state": {
+          "none": "Not on the move",
+          "at_station": "At a station",
+          "boarding": "About to board",
+          "on_train": "In a train"
+        }
       }
     },
     "binary_sensor": {
@@ -210,6 +237,9 @@
       },
       "platform_changed": {
         "name": "Platform changed"
+      },
+      "on_train": {
+        "name": "In a train"
       }
     }
   },

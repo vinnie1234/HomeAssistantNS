@@ -41,10 +41,16 @@ from .const import (
     CONF_ACCESSIBLE,
     CONF_ADD_RETURN,
     CONF_API_KEY,
+    CONF_ARRIVE_ENTITY,
+    CONF_ARRIVE_OFFSET,
+    CONF_ARRIVE_TIME,
     CONF_EXCLUDE_HIGH_SPEED,
     CONF_EXCLUDE_RESERVATION,
     CONF_EXTRA_CHANGE_TIME,
     CONF_FROM,
+    CONF_LEAVE_ENTITY,
+    CONF_LEAVE_OFFSET,
+    CONF_LEAVE_TIME,
     CONF_LOCAL_TRAINS_ONLY,
     CONF_NAME,
     CONF_PERSON,
@@ -183,6 +189,14 @@ def _minutes_selector(minimum: int, maximum: int) -> NumberSelector:
     )
 
 
+def _weekdays_selector() -> SelectSelector:
+    return SelectSelector(
+        SelectSelectorConfig(
+            options=WEEKDAYS, translation_key=CONF_WEEKDAYS, multiple=True, mode=SelectSelectorMode.DROPDOWN
+        )
+    )
+
+
 class RouteSubentryFlow(ConfigSubentryFlow):
     """A route: name, person, stations, when it travels and travel options, in four steps.
 
@@ -194,6 +208,7 @@ class RouteSubentryFlow(ConfigSubentryFlow):
         self._data: dict[str, Any] = {}
         self._add_return = False
         self._workday = False
+        self._way_back: dict[str, Any] = {}  # timing of the way back of a work day
         self._directory: StationDirectory | None = None
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
@@ -252,16 +267,7 @@ class RouteSubentryFlow(ConfigSubentryFlow):
             choice = user_input[CONF_TIMING]
             if choice == TIMING_WORKDAY:
                 self._workday = True
-                self._data.update(
-                    {
-                        CONF_TIMING: TIMING_ARRIVAL,
-                        CONF_TIME: WORKDAY_ARRIVE_TIME,
-                        CONF_WEEKDAYS: WORKDAYS,
-                        CONF_TIME_OFFSET: 0,
-                    }
-                )
-                self._data.pop(CONF_TIME_ENTITY, None)
-                return await self.async_step_options()
+                return await self.async_step_workday()
             self._data[CONF_TIMING] = choice
             return await (self.async_step_options() if choice == TIMING_NOW else self.async_step_time())
 
@@ -275,7 +281,49 @@ class RouteSubentryFlow(ConfigSubentryFlow):
                     )
                 }
             ),
-            description_placeholders={"arrive": WORKDAY_ARRIVE_TIME[:5], "leave": WORKDAY_LEAVE_TIME[:5]},
+        )
+
+    async def async_step_workday(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
+        """The times of a work day: arrive by a time on the way there, leave at a time on the way back.
+
+        Each way has a fixed time, or the time of an entity (for example a shift start), and an offset.
+        """
+        if user_input is not None:
+            weekdays = user_input[CONF_WEEKDAYS]
+            self._data.update(
+                {
+                    CONF_TIMING: TIMING_ARRIVAL,
+                    CONF_TIME: user_input[CONF_ARRIVE_TIME],
+                    CONF_WEEKDAYS: weekdays,
+                    CONF_TIME_OFFSET: int(user_input[CONF_ARRIVE_OFFSET]),
+                }
+            )
+            self._data.pop(CONF_TIME_ENTITY, None)
+            if user_input.get(CONF_ARRIVE_ENTITY):
+                self._data[CONF_TIME_ENTITY] = user_input[CONF_ARRIVE_ENTITY]
+            self._way_back = {
+                CONF_TIMING: TIMING_DEPARTURE,
+                CONF_TIME: user_input[CONF_LEAVE_TIME],
+                CONF_WEEKDAYS: weekdays,
+                CONF_TIME_OFFSET: int(user_input[CONF_LEAVE_OFFSET]),
+                **({CONF_TIME_ENTITY: user_input[CONF_LEAVE_ENTITY]} if user_input.get(CONF_LEAVE_ENTITY) else {}),
+            }
+            return await self.async_step_options()
+
+        entities = EntitySelector(EntitySelectorConfig(domain=TIME_ENTITY_DOMAINS))
+        return self.async_show_form(
+            step_id="workday",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_ARRIVE_TIME, default=WORKDAY_ARRIVE_TIME): TimeSelector(),
+                    vol.Optional(CONF_ARRIVE_ENTITY): entities,
+                    vol.Required(CONF_ARRIVE_OFFSET, default=0): _minutes_selector(-240, 240),
+                    vol.Required(CONF_LEAVE_TIME, default=WORKDAY_LEAVE_TIME): TimeSelector(),
+                    vol.Optional(CONF_LEAVE_ENTITY): entities,
+                    vol.Required(CONF_LEAVE_OFFSET, default=0): _minutes_selector(-240, 240),
+                    vol.Required(CONF_WEEKDAYS, default=WORKDAYS): _weekdays_selector(),
+                }
+            ),
         )
 
     async def async_step_time(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
@@ -290,14 +338,7 @@ class RouteSubentryFlow(ConfigSubentryFlow):
             data_schema=vol.Schema(
                 {
                     vol.Required(CONF_TIME, default=self._default(CONF_TIME, DEFAULT_TIME)): TimeSelector(),
-                    vol.Required(CONF_WEEKDAYS, default=self._default(CONF_WEEKDAYS, WEEKDAYS)): SelectSelector(
-                        SelectSelectorConfig(
-                            options=WEEKDAYS,
-                            translation_key=CONF_WEEKDAYS,
-                            multiple=True,
-                            mode=SelectSelectorMode.DROPDOWN,
-                        )
-                    ),
+                    vol.Required(CONF_WEEKDAYS, default=self._default(CONF_WEEKDAYS, WEEKDAYS)): _weekdays_selector(),
                     vol.Optional(
                         CONF_TIME_ENTITY, description={"suggested_value": self._data.get(CONF_TIME_ENTITY)}
                     ): EntitySelector(EntitySelectorConfig(domain=TIME_ENTITY_DOMAINS)),
@@ -347,11 +388,13 @@ class RouteSubentryFlow(ConfigSubentryFlow):
         return self.async_create_entry(title=name, data=self._data)
 
     def _add_way_back(self) -> None:
-        """Add the route back as a second subentry. A work day template leaves in the afternoon, else it is live."""
+        """Add the route back as a second subentry. A work day has its own times for the way back, else it is live."""
         language = "nl" if self.hass.config.language.startswith("nl") else "en"
         back = reversed_route_data(self._data, f"{self._data[CONF_NAME]} ({RETURN_SUFFIX[language]})")
         if self._workday:
-            back.update({CONF_TIMING: TIMING_DEPARTURE, CONF_TIME: WORKDAY_LEAVE_TIME})
+            for key in (CONF_TIME_ENTITY, CONF_TIME_OFFSET):
+                back.pop(key, None)
+            back.update(self._way_back)
         else:
             back[CONF_TIMING] = TIMING_NOW
             for key in (CONF_TIME, CONF_WEEKDAYS, CONF_TIME_ENTITY, CONF_TIME_OFFSET):
