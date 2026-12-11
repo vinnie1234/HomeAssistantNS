@@ -155,7 +155,7 @@ tests/               pytest-homeassistant-custom-component, fixtures van echte (
 | M4 | Tijdsregels, terugreis, werkdag-sjabloon, persoon op de route (device-naam en attribuut), route bewerken met behoud van id | Standaard routes per persoon, gelijkwaardig aan 9292 |
 | M5 | Vertrekborden, storingen, services | Volledige set entiteiten |
 | M6 | Lovelace-kaart: websocket-API, overzicht, reisdetail, kaart, bewerken, visuele editor | Kaart werkt in HA, ook in donker thema en op mobiel |
-| M7 | Vertalingen nl/en, iconen, diagnostics, README (met stappen voor de API-sleutel), brand, tests, release `v0.1.0` | In HACS te installeren als custom repository |
+| M7 | Vertalingen nl/en, iconen, diagnostics, README (met stappen voor de API-sleutel), brand, tests, release `v1.0.0` | In HACS te installeren als custom repository |
 
 M0 kan direct. Vanaf M1 is een echte API-sleutel nodig.
 
@@ -192,7 +192,7 @@ M0 kan direct. Vanaf M1 is een echte API-sleutel nodig.
 - Gebruik van de NS-API valt onder de voorwaarden van de NS API Portal; de README vermeldt dat dit een
   onofficiële integratie is.
 
-## Afwijkingen van dit plan (stand na bouwen, v0.1.0)
+## Afwijkingen van dit plan (stand na bouwen, v1.0.0)
 
 - Elke route heeft een eigen coordinator; identieke routes delen geen verzoeken.
 - Geen "eerdere reizen" en geen prijs-sensor: de prijs-API geeft HTTP 500 (`reisinformatie-api/api/v3/price`).
