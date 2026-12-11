@@ -1,0 +1,214 @@
+{
+ "payload": {
+  "source": "DVS",
+  "departures": [
+   {
+    "direction": "Rotterdam Centraal",
+    "name": "NS700852",
+    "plannedDateTime": "2026-12-11T16:18:00+0100",
+    "plannedTimeZoneOffset": 60,
+    "actualDateTime": "2026-12-11T16:18:00+0100",
+    "actualTimeZoneOffset": 60,
+    "plannedTrack": "9",
+    "actualTrack": "9",
+    "product": {
+     "number": "700852",
+     "categoryCode": "IC",
+     "shortCategoryName": "NS Intercity",
+     "longCategoryName": "Intercity",
+     "operatorName": "NS",
+     "operatorCode": "NS",
+     "type": "TRAIN"
+    },
+    "trainCategory": "IC",
+    "cancelled": false,
+    "routeStations": [
+     {
+      "uicCode": "8400258",
+      "mediumName": "Gouda"
+     },
+     {
+      "uicCode": "8400507",
+      "mediumName": "Alexander"
+     }
+    ],
+    "messages": [],
+    "departureStatus": "ON_STATION"
+   },
+   {
+    "direction": "Breukelen",
+    "name": "NS  7352",
+    "plannedDateTime": "2026-12-11T16:19:00+0100",
+    "plannedTimeZoneOffset": 60,
+    "actualDateTime": "2026-12-11T16:19:00+0100",
+    "actualTimeZoneOffset": 60,
+    "plannedTrack": "14",
+    "actualTrack": "14",
+    "product": {
+     "number": "7352",
+     "categoryCode": "SPR",
+     "shortCategoryName": "NS Sprinter",
+     "longCategoryName": "Sprinter",
+     "operatorName": "NS",
+     "operatorCode": "NS",
+     "type": "TRAIN"
+    },
+    "trainCategory": "SPR",
+    "cancelled": false,
+    "routeStations": [
+     {
+      "uicCode": "8400613",
+      "mediumName": "Zuilen"
+     },
+     {
+      "uicCode": "8400419",
+      "mediumName": "Maarssen"
+     }
+    ],
+    "messages": [],
+    "departureStatus": "ON_STATION"
+   },
+   {
+    "direction": "'s-Hertogenbosch",
+    "name": "NS  6059",
+    "plannedDateTime": "2026-12-11T16:20:00+0100",
+    "plannedTimeZoneOffset": 60,
+    "actualDateTime": "2026-12-11T16:20:00+0100",
+    "actualTimeZoneOffset": 60,
+    "plannedTrack": "21",
+    "actualTrack": "21",
+    "product": {
+     "number": "6059",
+     "categoryCode": "SPR",
+     "shortCategoryName": "NS Sprinter",
+     "longCategoryName": "Sprinter",
+     "operatorName": "NS",
+     "operatorCode": "NS",
+     "type": "TRAIN"
+    },
+    "trainCategory": "SPR",
+    "cancelled": false,
+    "routeStations": [
+     {
+      "uicCode": "8400606",
+      "mediumName": "Vaartsche Rijn"
+     },
+     {
+      "uicCode": "8400623",
+      "mediumName": "Lunetten"
+     },
+     {
+      "uicCode": "8400340",
+      "mediumName": "Houten"
+     },
+     {
+      "uicCode": "8400244",
+      "mediumName": "Geldermalsen"
+     }
+    ],
+    "messages": [
+     {
+      "message": "16:24 IC Venlo spoor 18 eerder in 's-Hertogenbosch",
+      "style": "INFO"
+     }
+    ],
+    "departureStatus": "ON_STATION"
+   },
+   {
+    "direction": "Zwolle",
+    "name": "NS  5657",
+    "plannedDateTime": "2026-12-11T16:21:00+0100",
+    "plannedTimeZoneOffset": 60,
+    "actualDateTime": "2026-12-11T16:21:00+0100",
+    "actualTimeZoneOffset": 60,
+    "plannedTrack": "4",
+    "actualTrack": "4",
+    "product": {
+     "number": "5657",
+     "categoryCode": "SPR",
+     "shortCategoryName": "NS Sprinter",
+     "longCategoryName": "Sprinter",
+     "operatorName": "NS",
+     "operatorCode": "NS",
+     "type": "TRAIN"
+    },
+    "trainCategory": "SPR",
+    "cancelled": false,
+    "routeStations": [
+     {
+      "uicCode": "8400620",
+      "mediumName": "Overvecht"
+     },
+     {
+      "uicCode": "8400179",
+      "mediumName": "Den Dolder"
+     },
+     {
+      "uicCode": "8400055",
+      "mediumName": "Amersfoort C."
+     },
+     {
+      "uicCode": "8400294",
+      "mediumName": "Harderwijk"
+     }
+    ],
+    "messages": [],
+    "departureStatus": "ON_STATION"
+   },
+   {
+    "direction": "Leeuwarden",
+    "name": "NS   657",
+    "plannedDateTime": "2026-12-11T16:22:00+0100",
+    "plannedTimeZoneOffset": 60,
+    "actualDateTime": "2026-12-11T16:22:00+0100",
+    "actualTimeZoneOffset": 60,
+    "plannedTrack": "12",
+    "actualTrack": "12",
+    "product": {
+     "number": "657",
+     "categoryCode": "IC",
+     "shortCategoryName": "NS Intercity",
+     "longCategoryName": "Intercity",
+     "operatorName": "NS",
+     "operatorCode": "NS",
+     "type": "TRAIN"
+    },
+    "trainCategory": "IC",
+    "cancelled": false,
+    "routeStations": [
+     {
+      "uicCode": "8400055",
+      "mediumName": "Amersfoort C."
+     },
+     {
+      "uicCode": "8400747",
+      "mediumName": "Zwolle"
+     },
+     {
+      "uicCode": "8400578",
+      "mediumName": "Steenwijk"
+     },
+     {
+      "uicCode": "8400305",
+      "mediumName": "Heerenveen"
+     }
+    ],
+    "messages": [
+     {
+      "message": "Achterste treinstel tot Zwolle",
+      "style": "INFO"
+     }
+    ],
+    "departureStatus": "ON_STATION"
+   }
+  ]
+ },
+ "links": {
+  "disruptions": {
+   "uri": "/disruptions/v3/station/UT"
+  }
+ },
+ "meta": {
+  "numberOfDisruptions": 1
+ }
+}

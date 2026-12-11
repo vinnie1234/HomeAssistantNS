@@ -1,0 +1,495 @@
+{
+ "payload": [
+  {
+   "id": {
+    "uicCode": "8400058",
+    "uicCdCode": "118400058",
+    "evaCode": "8400058",
+    "cdCode": 58,
+    "code": "ASD"
+   },
+   "stationType": "MEGA_STATION",
+   "names": {
+    "long": "Amsterdam Centraal",
+    "medium": "Amsterdm C",
+    "short": "Amsterdm C",
+    "synonyms": [
+     "Amsterdam CS",
+     "Amsterdam"
+    ]
+   },
+   "location": {
+    "lat": 52.3788871765137,
+    "lng": 4.90027761459351
+   },
+   "tracks": [
+    "1",
+    "2",
+    "2a",
+    "2b",
+    "4",
+    "4a",
+    "4b",
+    "5",
+    "5a",
+    "5b",
+    "7",
+    "7a",
+    "7b",
+    "8",
+    "8a",
+    "8b",
+    "10",
+    "10a",
+    "10b",
+    "11",
+    "11a",
+    "11b",
+    "13",
+    "13a",
+    "13b",
+    "14",
+    "14a",
+    "14b",
+    "15",
+    "15a",
+    "15b"
+   ],
+   "hasKnownFacilities": true,
+   "availableForAccessibleTravel": true,
+   "hasTravelAssistance": true,
+   "areTracksIndependentlyAccessible": false,
+   "isBorderStop": false,
+   "country": "NL",
+   "radius": 525,
+   "approachingRadius": 1200,
+   "startDate": "2025-06-03",
+   "nearbyMeLocationId": {
+    "value": "ASD",
+    "type": "stationV3"
+   }
+  },
+  {
+   "id": {
+    "uicCode": "8400206",
+    "uicCdCode": "118400206",
+    "evaCode": "8400206",
+    "cdCode": 206,
+    "code": "EHV"
+   },
+   "stationType": "MEGA_STATION",
+   "names": {
+    "long": "Eindhoven Centraal",
+    "medium": "Eindhovn C",
+    "short": "Eindhovn C",
+    "synonyms": [
+     "Eindhoven",
+     "Eindhoven CS"
+    ]
+   },
+   "location": {
+    "lat": 51.4433326721191,
+    "lng": 5.48138904571533
+   },
+   "tracks": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "hasKnownFacilities": true,
+   "availableForAccessibleTravel": true,
+   "hasTravelAssistance": true,
+   "areTracksIndependentlyAccessible": false,
+   "isBorderStop": false,
+   "country": "NL",
+   "radius": 525,
+   "approachingRadius": 1200,
+   "startDate": "2025-06-03",
+   "nearbyMeLocationId": {
+    "value": "EHV",
+    "type": "stationV3"
+   }
+  },
+  {
+   "id": {
+    "uicCode": "8400530",
+    "uicCdCode": "118400530",
+    "evaCode": "8400530",
+    "cdCode": 530,
+    "code": "RTD"
+   },
+   "stationType": "MEGA_STATION",
+   "names": {
+    "long": "Rotterdam Centraal",
+    "medium": "Rotterdm C",
+    "short": "Rotterdm C",
+    "synonyms": [
+     "Rotterdam CS",
+     "Rotterdam"
+    ]
+   },
+   "location": {
+    "lat": 51.9249992370605,
+    "lng": 4.46888875961304
+   },
+   "tracks": [
+    "2",
+    "3",
+    "4",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "hasKnownFacilities": true,
+   "availableForAccessibleTravel": true,
+   "hasTravelAssistance": true,
+   "areTracksIndependentlyAccessible": false,
+   "isBorderStop": false,
+   "country": "NL",
+   "radius": 525,
+   "approachingRadius": 1000,
+   "startDate": "2017-02-01",
+   "nearbyMeLocationId": {
+    "value": "RTD",
+    "type": "stationV3"
+   }
+  },
+  {
+   "id": {
+    "uicCode": "8400621",
+    "uicCdCode": "118400621",
+    "evaCode": "8400621",
+    "cdCode": 621,
+    "code": "UT"
+   },
+   "stationType": "MEGA_STATION",
+   "names": {
+    "long": "Utrecht Centraal",
+    "medium": "Utrecht C",
+    "short": "Utrecht C",
+    "synonyms": [
+     "Utrecht CS",
+     "Utrecht"
+    ]
+   },
+   "location": {
+    "lat": 52.0888900756836,
+    "lng": 5.11027765274048
+   },
+   "tracks": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "11",
+    "12",
+    "14",
+    "15",
+    "18",
+    "19",
+    "20",
+    "21"
+   ],
+   "hasKnownFacilities": true,
+   "availableForAccessibleTravel": true,
+   "hasTravelAssistance": true,
+   "areTracksIndependentlyAccessible": true,
+   "isBorderStop": false,
+   "country": "NL",
+   "radius": 525,
+   "approachingRadius": 1550,
+   "startDate": "2025-06-03",
+   "nearbyMeLocationId": {
+    "value": "UT",
+    "type": "stationV3"
+   }
+  },
+  {
+   "id": {
+    "uicCode": "8400071",
+    "uicCdCode": "118400071",
+    "evaCode": "8400071",
+    "cdCode": 71,
+    "code": "AH"
+   },
+   "stationType": "INTERCITY_HUB_STATION",
+   "names": {
+    "long": "Arnhem Centraal",
+    "medium": "Arnhem C",
+    "short": "Arnhem C",
+    "synonyms": [
+     "Arnhem",
+     "Arnhem CS"
+    ]
+   },
+   "location": {
+    "lat": 51.9850006103516,
+    "lng": 5.89916658401489
+   },
+   "tracks": [
+    "3",
+    "4",
+    "4a",
+    "4b",
+    "6",
+    "6a",
+    "6b",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "hasKnownFacilities": true,
+   "availableForAccessibleTravel": true,
+   "hasTravelAssistance": true,
+   "areTracksIndependentlyAccessible": false,
+   "isBorderStop": false,
+   "country": "NL",
+   "radius": 525,
+   "approachingRadius": 1200,
+   "startDate": "2022-01-06",
+   "nearbyMeLocationId": {
+    "value": "AH",
+    "type": "stationV3"
+   }
+  },
+  {
+   "id": {
+    "uicCode": "8400170",
+    "uicCdCode": "118400170",
+    "evaCode": "8400170",
+    "cdCode": 170,
+    "code": "DT"
+   },
+   "stationType": "INTERCITY_HUB_STATION",
+   "names": {
+    "long": "Delft",
+    "medium": "Delft",
+    "short": "Delft",
+    "synonyms": []
+   },
+   "location": {
+    "lat": 52.0066680908203,
+    "lng": 4.35638904571533
+   },
+   "tracks": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "hasKnownFacilities": true,
+   "availableForAccessibleTravel": true,
+   "hasTravelAssistance": true,
+   "areTracksIndependentlyAccessible": true,
+   "isBorderStop": false,
+   "country": "NL",
+   "radius": 525,
+   "approachingRadius": 1200,
+   "startDate": "2024-12-15",
+   "nearbyMeLocationId": {
+    "value": "DT",
+    "type": "stationV3"
+   }
+  },
+  {
+   "id": {
+    "uicCode": "8400263",
+    "uicCdCode": "118400263",
+    "evaCode": "8400263",
+    "cdCode": 263,
+    "code": "GN"
+   },
+   "stationType": "INTERCITY_HUB_STATION",
+   "names": {
+    "long": "Groningen",
+    "medium": "Groningen",
+    "short": "Groningen",
+    "synonyms": []
+   },
+   "location": {
+    "lat": 53.2105560302734,
+    "lng": 6.56472206115723
+   },
+   "tracks": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "hasKnownFacilities": true,
+   "availableForAccessibleTravel": true,
+   "hasTravelAssistance": true,
+   "areTracksIndependentlyAccessible": true,
+   "isBorderStop": false,
+   "country": "NL",
+   "radius": 525,
+   "approachingRadius": 1200,
+   "startDate": "2025-06-03",
+   "nearbyMeLocationId": {
+    "value": "GN",
+    "type": "stationV3"
+   }
+  },
+  {
+   "id": {
+    "uicCode": "8400390",
+    "uicCdCode": "118400390",
+    "evaCode": "8400390",
+    "cdCode": 390,
+    "code": "LEDN"
+   },
+   "stationType": "INTERCITY_HUB_STATION",
+   "names": {
+    "long": "Leiden Centraal",
+    "medium": "Leiden C",
+    "short": "Leiden C",
+    "synonyms": [
+     "Leiden CS",
+     "Leiden"
+    ]
+   },
+   "location": {
+    "lat": 52.1661109924316,
+    "lng": 4.48166656494141
+   },
+   "tracks": [
+    "1",
+    "2",
+    "4",
+    "4a",
+    "4b",
+    "5",
+    "5a",
+    "5b",
+    "8",
+    "8a",
+    "8b",
+    "9",
+    "9a",
+    "9b"
+   ],
+   "hasKnownFacilities": true,
+   "availableForAccessibleTravel": true,
+   "hasTravelAssistance": true,
+   "areTracksIndependentlyAccessible": true,
+   "isBorderStop": false,
+   "country": "NL",
+   "radius": 525,
+   "approachingRadius": 1600,
+   "startDate": "2024-12-15",
+   "nearbyMeLocationId": {
+    "value": "LEDN",
+    "type": "stationV3"
+   }
+  },
+  {
+   "id": {
+    "uicCode": "8400747",
+    "uicCdCode": "118400747",
+    "evaCode": "8400747",
+    "cdCode": 747,
+    "code": "ZL"
+   },
+   "stationType": "INTERCITY_HUB_STATION",
+   "names": {
+    "long": "Zwolle",
+    "medium": "Zwolle",
+    "short": "Zwolle",
+    "synonyms": []
+   },
+   "location": {
+    "lat": 52.5047225952148,
+    "lng": 6.09194421768188
+   },
+   "tracks": [
+    "1",
+    "1a",
+    "1b",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "hasKnownFacilities": true,
+   "availableForAccessibleTravel": true,
+   "hasTravelAssistance": true,
+   "areTracksIndependentlyAccessible": false,
+   "isBorderStop": false,
+   "country": "NL",
+   "radius": 525,
+   "approachingRadius": 1200,
+   "startDate": "2025-06-03",
+   "nearbyMeLocationId": {
+    "value": "ZL",
+    "type": "stationV3"
+   }
+  },
+  {
+   "id": {
+    "uicCode": "8400061",
+    "uicCdCode": "118400061",
+    "evaCode": "8400061",
+    "cdCode": 61,
+    "code": "ASDZ"
+   },
+   "stationType": "INTERCITY_STATION",
+   "names": {
+    "long": "Amsterdam Zuid",
+    "medium": "Amsterdm Z",
+    "short": "Amsterdm Z",
+    "synonyms": []
+   },
+   "location": {
+    "lat": 52.338889,
+    "lng": 4.872356
+   },
+   "tracks": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "hasKnownFacilities": true,
+   "availableForAccessibleTravel": true,
+   "hasTravelAssistance": true,
+   "areTracksIndependentlyAccessible": false,
+   "isBorderStop": false,
+   "country": "NL",
+   "radius": 260,
+   "approachingRadius": 1200,
+   "startDate": "2024-12-15",
+   "nearbyMeLocationId": {
+    "value": "ASDZ",
+    "type": "stationV3"
+   }
+  }
+ ]
+}

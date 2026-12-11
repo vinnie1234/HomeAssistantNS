@@ -1,0 +1,262 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbinden met de NS",
+        "description": "Vul je eigen NS API-sleutel in. Die is gratis: log in op het [NS API Portal]({portal_url}), open het product **Ns-App**, kies **Subscribe** en kopieer de **primaire sleutel**.",
+        "data": {
+          "api_key": "API-sleutel"
+        },
+        "data_description": {
+          "api_key": "De primaire of secundaire sleutel van je abonnement op het product Ns-App."
+        }
+      },
+      "reauth_confirm": {
+        "title": "De NS API-sleutel werkt niet meer",
+        "description": "Vul een nieuwe API-sleutel in. Controleer in het [NS API Portal]({portal_url}) of je abonnement op het product **Ns-App** actief is.",
+        "data": {
+          "api_key": "API-sleutel"
+        }
+      },
+      "reconfigure": {
+        "title": "NS API-sleutel wijzigen",
+        "description": "Vul de nieuwe API-sleutel uit het [NS API Portal]({portal_url}) in.",
+        "data": {
+          "api_key": "API-sleutel"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "De NS accepteert deze sleutel niet. Controleer of je hem volledig hebt gekopieerd en of je op het product Ns-App bent geabonneerd.",
+      "rate_limited": "De NS meldt te veel verzoeken met deze sleutel. Probeer het over een paar minuten opnieuw.",
+      "cannot_connect": "De NS is niet bereikbaar. Probeer het zo opnieuw."
+    },
+    "abort": {
+      "already_configured": "Deze API-sleutel is al toegevoegd.",
+      "reauth_successful": "De nieuwe API-sleutel werkt.",
+      "reconfigure_successful": "De API-sleutel is gewijzigd."
+    }
+  },
+  "config_subentries": {
+    "route": {
+      "entry_type": "Route",
+      "initiate_flow": {
+        "user": "Route toevoegen",
+        "reconfigure": "Route bewerken"
+      },
+      "step": {
+        "route": {
+          "title": "Route",
+          "description": "Kies waar de route begint en eindigt. Tip: typ in de stationsvelden om te zoeken.",
+          "data": {
+            "name": "Naam",
+            "person": "Persoon",
+            "from_station": "Van",
+            "to_station": "Naar",
+            "via_station": "Via (optioneel)",
+            "add_return": "Ook de terugreis toevoegen"
+          },
+          "data_description": {
+            "name": "Bijvoorbeeld \"Werk\". Staat in de naam van het apparaat.",
+            "person": "Optioneel. Koppelt de route aan een persoon: het apparaat heet \"NS Werk (Vincent)\" en elke sensor krijgt het attribuut `person`.",
+            "add_return": "Voegt een tweede route toe met van en naar omgedraaid, op dezelfde manier ingesteld als deze route."
+          }
+        },
+        "timing": {
+          "title": "Wanneer reis je",
+          "description": "Live toont de eerstvolgende treinen vanaf nu. Een werkdag voegt beide kanten toe: heen aankomen om {arrive}, terug vertrekken om {leave}, maandag tot en met vrijdag.",
+          "data": {
+            "timing": "Wanneer reis je"
+          }
+        },
+        "time": {
+          "title": "Tijd van de route",
+          "description": "Een vaste tijd, of de tijd van een entiteit. Met een entiteit wordt haar tijd gebruikt (een tijd, een datum en tijd, een tijdstempelsensor of het begin van een agenda-afspraak) en wordt de vaste tijd genegeerd. De afwijking verschuift de tijd: -10 betekent 10 minuten eerder.",
+          "data": {
+            "time": "Tijd",
+            "weekdays": "Dagen",
+            "time_entity": "Tijd van een entiteit (optioneel)",
+            "time_offset": "Afwijking (minuten)"
+          },
+          "data_description": {
+            "time_entity": "Invoer datum/tijd, tijd, tijdstempelsensor of agenda. Laat leeg om de vaste tijd te gebruiken.",
+            "weekdays": "Alleen bij een vaste tijd: de route plant voor de eerstvolgende van deze dagen."
+          }
+        },
+        "options": {
+          "title": "Reisopties",
+          "data": {
+            "extra_change_time": "Extra overstaptijd",
+            "local_trains_only": "Alleen stoptreinen (sprinters)",
+            "exclude_high_speed": "Geen hogesnelheidstreinen",
+            "exclude_reservation": "Geen treinen met reserveringsplicht",
+            "accessible": "Alleen toegankelijke reizen"
+          }
+        }
+      },
+      "error": {
+        "same_station": "Van en naar zijn hetzelfde station."
+      },
+      "abort": {
+        "not_loaded": "De NS-integratie is niet geladen. Controleer eerst de API-sleutel.",
+        "reconfigure_successful": "De route is gewijzigd."
+      }
+    },
+    "station": {
+      "entry_type": "Vertrekbord",
+      "initiate_flow": {
+        "user": "Vertrekbord toevoegen"
+      },
+      "step": {
+        "user": {
+          "title": "Vertrekbord",
+          "description": "Toont de eerstvolgende treinen die uit een station vertrekken.",
+          "data": {
+            "station": "Station"
+          }
+        }
+      },
+      "abort": {
+        "not_loaded": "De NS-integratie is niet geladen. Controleer eerst de API-sleutel.",
+        "already_configured": "Dit station heeft al een vertrekbord."
+      }
+    }
+  },
+  "selector": {
+    "timing": {
+      "options": {
+        "now": "Live: de eerstvolgende treinen vanaf nu",
+        "departure": "Vertrekken om een bepaalde tijd",
+        "arrival": "Aankomen om een bepaalde tijd",
+        "workday": "Werkdag: heen en terug, maandag tot en met vrijdag"
+      }
+    },
+    "weekdays": {
+      "options": {
+        "mon": "Maandag",
+        "tue": "Dinsdag",
+        "wed": "Woensdag",
+        "thu": "Donderdag",
+        "fri": "Vrijdag",
+        "sat": "Zaterdag",
+        "sun": "Zondag"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "departure": {
+        "name": "Vertrek"
+      },
+      "arrival": {
+        "name": "Aankomst"
+      },
+      "duration": {
+        "name": "Reistijd"
+      },
+      "delay": {
+        "name": "Vertraging"
+      },
+      "transfers": {
+        "name": "Overstappen"
+      },
+      "platform": {
+        "name": "Spoor"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "normal": "Normaal",
+          "cancelled": "Geannuleerd",
+          "disruption": "Storing",
+          "maintenance": "Werkzaamheden",
+          "alternative_transport": "Alternatief vervoer",
+          "uncertain": "Onzeker",
+          "replacement": "Vervangende trein",
+          "additional": "Extra trein",
+          "special": "Bijzonder",
+          "change_not_possible": "Overstap niet mogelijk",
+          "other": "Overig"
+        }
+      },
+      "crowd": {
+        "name": "Drukte",
+        "state": {
+          "low": "Rustig",
+          "medium": "Gemiddeld",
+          "high": "Druk",
+          "unknown": "Onbekend"
+        }
+      },
+      "lines": {
+        "name": "Treinen"
+      },
+      "next_departure": {
+        "name": "Volgend vertrek"
+      },
+      "disruptions": {
+        "name": "Storingen"
+      },
+      "maintenance": {
+        "name": "Werkzaamheden"
+      },
+      "calamities": {
+        "name": "Calamiteiten"
+      }
+    },
+    "binary_sensor": {
+      "disrupted": {
+        "name": "Verstoord"
+      },
+      "platform_changed": {
+        "name": "Spoorwijziging"
+      }
+    }
+  },
+  "services": {
+    "plan_trip": {
+      "name": "Reis plannen",
+      "description": "Zoekt reizen tussen twee stations en geeft ze terug, voor gebruik in automations en scripts.",
+      "fields": {
+        "from_station": {
+          "name": "Van",
+          "description": "Naam of code van het vertrekstation, bijvoorbeeld Utrecht Centraal of UT."
+        },
+        "to_station": {
+          "name": "Naar",
+          "description": "Naam of code van het eindstation."
+        },
+        "via_station": {
+          "name": "Via",
+          "description": "Optioneel station waar de reis langs moet."
+        },
+        "date_time": {
+          "name": "Datum en tijd",
+          "description": "Leeg is vanaf nu vertrekken."
+        },
+        "arrive_by": {
+          "name": "Aankomen om",
+          "description": "Gebruik de datum en tijd als tijd van aankomst in plaats van van vertrek."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Verversen",
+      "description": "Haalt nu de nieuwste gegevens op van alle routes, vertrekborden en storingen."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "De NS-integratie is niet geladen."
+    },
+    "unknown_station": {
+      "message": "Geen enkel station gevonden voor \"{station}\". Gebruik de stationscode of de volledige naam."
+    },
+    "request_refused": {
+      "message": "De NS weigerde dit verzoek. Controleer de stations en de tijd."
+    },
+    "api_error": {
+      "message": "De NS kon niet worden gevraagd: {error}"
+    }
+  }
+}

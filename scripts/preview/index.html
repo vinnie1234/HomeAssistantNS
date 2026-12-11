@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NS card preview (mocked Home Assistant)</title>
+  <style>
+    :root {
+      --primary-text-color: #212121; --secondary-text-color: #727272; --divider-color: #e0e0e0;
+      --primary-color: #03a9f4; --card-background-color: #fff; --secondary-background-color: #f5f5f5;
+      --error-color: #db4437; --warning-color: #f5a623; --success-color: #43a047; --text-primary-color: #fff;
+    }
+    body { margin: 0; padding: 16px; background: #fafafa; font-family: Roboto, system-ui, sans-serif; }
+    ha-card { display: block; background: var(--card-background-color); border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+    ha-icon { display: inline-block; width: 1em; height: 1em; }
+    #host { max-width: 1100px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div id="host"></div>
+  <script src="/ns_trains/ns-trains-card.js"></script>
+  <script>
+    (async () => {
+      const payload = await (await fetch("payload.json")).json();
+      const params = new URLSearchParams(location.search);
+      const hass = {
+        language: params.get("lang") || "nl",
+        user: { id: "u1", is_admin: params.get("admin") !== "0" },
+        themes: { darkMode: false },
+        states: {
+          "person.vincent": { entity_id: "person.vincent", state: "home", attributes: { friendly_name: "Vincent", user_id: "u1" } },
+          "person.anna": { entity_id: "person.anna", state: "home", attributes: { friendly_name: "Anna" } },
+          "input_datetime.leave": { entity_id: "input_datetime.leave", state: "08:00:00", attributes: { friendly_name: "Leave time" } },
+        },
+        callWS: async (msg) => {
+          window.__lastWS = msg;
+          if (msg.type === "ns_trains/stations") {
+            return [{ code: "UT", name: "Utrecht Centraal" }, { code: "UTT", name: "Utrecht Terwijde" }].filter((s) => s.name.toLowerCase().includes(msg.query.toLowerCase()));
+          }
+          return {};
+        },
+        connection: {
+          subscribeMessage: async (callback) => {
+            setTimeout(() => callback(payload), 0);
+            return () => {};
+          },
+        },
+      };
+      const card = document.createElement("ns-trains-card");
+      card.setConfig({ height: 560, ...(params.get("map") === "0" ? { show_map: false } : {}) });
+      card.hass = hass;
+      document.getElementById("host").appendChild(card);
+      window.__card = card;
+    })();
+  </script>
+</body>
+</html>

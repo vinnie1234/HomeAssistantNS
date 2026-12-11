@@ -1,0 +1,759 @@
+[
+ {
+  "id": "6069728",
+  "isActive": true,
+  "title": "Arnhem - Doetinchem.",
+  "topic": "disruption_6069728_nl",
+  "type": "DISRUPTION",
+  "registrationTime": "2026-12-11T08:29:05+0100",
+  "releaseTime": "2026-12-11T08:29:05+0100",
+  "local": false,
+  "titleSections": [
+   [
+    {
+     "type": "STATION",
+     "value": "Arnhem C."
+    },
+    {
+     "type": "ICON",
+     "value": "DISRUPTION"
+    },
+    {
+     "type": "STATION",
+     "value": "Doetinchem"
+    }
+   ]
+  ],
+  "start": "2026-12-07T06:15:00+0100",
+  "end": "2026-12-11T20:00:00+0100",
+  "phase": {
+   "id": "2",
+   "label": "Impact bekend"
+  },
+  "impact": {
+   "value": 2
+  },
+  "expectedDuration": {
+   "description": "De treinen rijden weer normaal rond 20:00 uur.",
+   "endTime": "2026-12-11T20:00:00+0100"
+  },
+  "publicationSections": [
+   {
+    "section": {
+     "stations": [
+      {
+       "uicCode": "8400071",
+       "stationCode": "AH",
+       "name": "Arnhem Centraal",
+       "coordinate": {
+        "lat": 51.9850006103516,
+        "lng": 5.89916658401489
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400072",
+       "stationCode": "AHP",
+       "name": "Arnhem Velperpoort",
+       "coordinate": {
+        "lat": 51.985279083252,
+        "lng": 5.91944456100464
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400688",
+       "stationCode": "WTV",
+       "name": "Westervoort",
+       "coordinate": {
+        "lat": 51.96286,
+        "lng": 5.9695
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400193",
+       "stationCode": "DVN",
+       "name": "Duiven",
+       "coordinate": {
+        "lat": 51.9433326721191,
+        "lng": 6.01472234725952
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400735",
+       "stationCode": "ZV",
+       "name": "Zevenaar",
+       "coordinate": {
+        "lat": 51.9230537414551,
+        "lng": 6.07194423675537
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400174",
+       "stationCode": "DID",
+       "name": "Didam",
+       "coordinate": {
+        "lat": 51.933502,
+        "lng": 6.1324106
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400686",
+       "stationCode": "WL",
+       "name": "Wehl",
+       "coordinate": {
+        "lat": 51.9578065,
+        "lng": 6.213844
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400184",
+       "stationCode": "DTCH",
+       "name": "Doetinchem De Huet",
+       "coordinate": {
+        "lat": 51.9591413,
+        "lng": 6.2598521
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400177",
+       "stationCode": "DTC",
+       "name": "Doetinchem",
+       "coordinate": {
+        "lat": 51.9585962,
+        "lng": 6.2962148
+       },
+       "countryCode": "NL"
+      }
+     ],
+     "direction": "BOTH",
+     "operators": [
+      "RRReis Arriva"
+     ]
+    },
+    "consequence": {
+     "section": {
+      "stations": [
+       {
+        "uicCode": "8400071",
+        "stationCode": "AH",
+        "name": "Arnhem Centraal",
+        "coordinate": {
+         "lat": 51.9850006103516,
+         "lng": 5.89916658401489
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400072",
+        "stationCode": "AHP",
+        "name": "Arnhem Velperpoort",
+        "coordinate": {
+         "lat": 51.985279083252,
+         "lng": 5.91944456100464
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400688",
+        "stationCode": "WTV",
+        "name": "Westervoort",
+        "coordinate": {
+         "lat": 51.96286,
+         "lng": 5.9695
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400193",
+        "stationCode": "DVN",
+        "name": "Duiven",
+        "coordinate": {
+         "lat": 51.9433326721191,
+         "lng": 6.01472234725952
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400735",
+        "stationCode": "ZV",
+        "name": "Zevenaar",
+        "coordinate": {
+         "lat": 51.9230537414551,
+         "lng": 6.07194423675537
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400174",
+        "stationCode": "DID",
+        "name": "Didam",
+        "coordinate": {
+         "lat": 51.933502,
+         "lng": 6.1324106
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400686",
+        "stationCode": "WL",
+        "name": "Wehl",
+        "coordinate": {
+         "lat": 51.9578065,
+         "lng": 6.213844
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400184",
+        "stationCode": "DTCH",
+        "name": "Doetinchem De Huet",
+        "coordinate": {
+         "lat": 51.9591413,
+         "lng": 6.2598521
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400177",
+        "stationCode": "DTC",
+        "name": "Doetinchem",
+        "coordinate": {
+         "lat": 51.9585962,
+         "lng": 6.2962148
+        },
+        "countryCode": "NL"
+       }
+      ],
+      "direction": "BOTH",
+      "operators": [
+       "RRReis Arriva"
+      ]
+     },
+     "description": "minder stoptreinen",
+     "level": "LESS_TRAINS"
+    },
+    "sectionType": "NL"
+   }
+  ],
+  "timespans": [
+   {
+    "start": "2026-12-07T06:15:00+0100",
+    "end": "2026-12-11T20:00:00+0100",
+    "period": "Maandag 7 december 6:15 uur t/m vrijdag 11 december 20:00 uur.",
+    "situation": {
+     "label": "Door beperkingen in de materieelinzet: tussen Arnhem Centraal en Doetinchem rijden er minder stoptreinen."
+    },
+    "cause": {
+     "label": "beperkingen materieel",
+     "type": "OTHER"
+    },
+    "advices": []
+   }
+  ],
+  "alternativeTransportTimespans": []
+ },
+ {
+  "id": "6069848",
+  "isActive": true,
+  "title": "Zwolle - Enschede.",
+  "topic": "disruption_6069848_nl",
+  "type": "DISRUPTION",
+  "registrationTime": "2026-12-11T15:40:34+0100",
+  "releaseTime": "2026-12-11T15:40:34+0100",
+  "local": false,
+  "titleSections": [
+   [
+    {
+     "type": "STATION",
+     "value": "Zwolle"
+    },
+    {
+     "type": "ICON",
+     "value": "DISRUPTION"
+    },
+    {
+     "type": "STATION",
+     "value": "Nijverdal"
+    },
+    {
+     "type": "STATION",
+     "value": "Enschede"
+    }
+   ]
+  ],
+  "start": "2026-12-11T03:54:00+0100",
+  "end": "2026-12-12T02:00:00+0100",
+  "phase": {
+   "id": "3",
+   "label": "Vervangend vervoer"
+  },
+  "impact": {
+   "value": 3
+  },
+  "expectedDuration": {
+   "description": "Dit duurt ten minste tot zaterdag 12 december 2:00 uur.",
+   "endTime": "2026-12-12T02:00:00+0100"
+  },
+  "publicationSections": [
+   {
+    "section": {
+     "stations": [
+      {
+       "uicCode": "8400747",
+       "stationCode": "ZL",
+       "name": "Zwolle",
+       "coordinate": {
+        "lat": 52.5047225952148,
+        "lng": 6.09194421768188
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400310",
+       "stationCode": "HNO",
+       "name": "Heino",
+       "coordinate": {
+        "lat": 52.4272232055664,
+        "lng": 6.22111129760742
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400513",
+       "stationCode": "RAT",
+       "name": "Raalte",
+       "coordinate": {
+        "lat": 52.3916664123535,
+        "lng": 6.27750015258789
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400472",
+       "stationCode": "NVD",
+       "name": "Nijverdal",
+       "coordinate": {
+        "lat": 52.366111,
+        "lng": 6.462
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400691",
+       "stationCode": "WDN",
+       "name": "Wierden",
+       "coordinate": {
+        "lat": 52.3613891601562,
+        "lng": 6.59166669845581
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400051",
+       "stationCode": "AML",
+       "name": "Almelo",
+       "coordinate": {
+        "lat": 52.3580551147461,
+        "lng": 6.65388870239258
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400520",
+       "stationCode": "AMRI",
+       "name": "Almelo de Riet",
+       "coordinate": {
+        "lat": 52.3419456481934,
+        "lng": 6.66666650772095
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400124",
+       "stationCode": "BN",
+       "name": "Borne",
+       "coordinate": {
+        "lat": 52.2988891601562,
+        "lng": 6.74805545806885
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400316",
+       "stationCode": "HGL",
+       "name": "Hengelo",
+       "coordinate": {
+        "lat": 52.2616653442383,
+        "lng": 6.79388904571533
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400221",
+       "stationCode": "ESK",
+       "name": "Enschede Kennispark",
+       "coordinate": {
+        "lat": 52.2374992370605,
+        "lng": 6.83888912200928
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400212",
+       "stationCode": "ES",
+       "name": "Enschede",
+       "coordinate": {
+        "lat": 52.2224998474121,
+        "lng": 6.8899998664856
+       },
+       "countryCode": "NL"
+      }
+     ],
+     "direction": "BOTH",
+     "operators": [
+      "Blauwnet Keolis"
+     ]
+    },
+    "consequence": {
+     "section": {
+      "stations": [
+       {
+        "uicCode": "8400747",
+        "stationCode": "ZL",
+        "name": "Zwolle",
+        "coordinate": {
+         "lat": 52.5047225952148,
+         "lng": 6.09194421768188
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400310",
+        "stationCode": "HNO",
+        "name": "Heino",
+        "coordinate": {
+         "lat": 52.4272232055664,
+         "lng": 6.22111129760742
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400513",
+        "stationCode": "RAT",
+        "name": "Raalte",
+        "coordinate": {
+         "lat": 52.3916664123535,
+         "lng": 6.27750015258789
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400472",
+        "stationCode": "NVD",
+        "name": "Nijverdal",
+        "coordinate": {
+         "lat": 52.366111,
+         "lng": 6.462
+        },
+        "countryCode": "NL"
+       }
+      ],
+      "direction": "BOTH",
+      "operators": [
+       "Blauwnet Keolis"
+      ]
+     },
+     "description": "geen treinen",
+     "level": "LESS_TRAINS"
+    },
+    "sectionType": "NL"
+   }
+  ],
+  "timespans": [
+   {
+    "start": "2026-12-11T03:54:00+0100",
+    "end": "2026-12-12T02:00:00+0100",
+    "period": "Vrijdag 11 december 3:54 uur t/m zaterdag 12 december 2:00 uur.",
+    "situation": {
+     "label": "Door een stroomstoring: tussen Zwolle en Nijverdal rijden er geen treinen."
+    },
+    "cause": {
+     "label": "stroomstoring",
+     "type": "OTHER"
+    },
+    "alternativeTransport": {
+     "label": "er rijden stopbussen",
+     "shortLabel": "er rijden stopbussen"
+    },
+    "advices": [
+     "Door drukte op de weg rijden de vervangende stopbussen met vertraging. Houdt rekening met een langere reistijd."
+    ]
+   }
+  ],
+  "alternativeTransportTimespans": [
+   {
+    "start": "2026-12-11T03:54:00+0100",
+    "end": "2026-12-12T02:00:00+0100",
+    "alternativeTransport": {
+     "location": [
+      {
+       "station": {
+        "uicCode": "8400472",
+        "stationCode": "NVD",
+        "name": "Nijverdal",
+        "coordinate": {
+         "lat": 52.366111,
+         "lng": 6.462
+        },
+        "countryCode": "NL"
+       },
+       "description": "vanaf het busstation"
+      },
+      {
+       "station": {
+        "uicCode": "8400513",
+        "stationCode": "RAT",
+        "name": "Raalte",
+        "coordinate": {
+         "lat": 52.3916664123535,
+         "lng": 6.27750015258789
+        },
+        "countryCode": "NL"
+       },
+       "description": "vanaf het busstation"
+      },
+      {
+       "station": {
+        "uicCode": "8400310",
+        "stationCode": "HNO",
+        "name": "Heino",
+        "coordinate": {
+         "lat": 52.4272232055664,
+         "lng": 6.22111129760742
+        },
+        "countryCode": "NL"
+       },
+       "description": "vanaf het P+R-terrein"
+      },
+      {
+       "station": {
+        "uicCode": "8400747",
+        "stationCode": "ZL",
+        "name": "Zwolle",
+        "coordinate": {
+         "lat": 52.5047225952148,
+         "lng": 6.09194421768188
+        },
+        "countryCode": "NL"
+       },
+       "description": "vanaf het busstation"
+      }
+     ],
+     "label": "Er rijden stopbussen tussen Nijverdal, Raalte, Heino en Zwolle.",
+     "shortLabel": "Er rijden stopbussen Nijverdal - Raalte - Heino - Zwolle."
+    }
+   }
+  ]
+ },
+ {
+  "id": "6069859",
+  "isActive": true,
+  "title": "Zwolle - Leeuwarden.",
+  "topic": "disruption_6069859_nl",
+  "type": "DISRUPTION",
+  "registrationTime": "2026-12-11T16:13:13+0100",
+  "releaseTime": "2026-12-11T16:13:13+0100",
+  "local": false,
+  "titleSections": [
+   [
+    {
+     "type": "STATION",
+     "value": "Zwolle"
+    },
+    {
+     "type": "STATION",
+     "value": "Akkrum"
+    },
+    {
+     "type": "ICON",
+     "value": "DISRUPTION"
+    },
+    {
+     "type": "STATION",
+     "value": "Leeuwarden"
+    }
+   ]
+  ],
+  "start": "2026-12-11T15:38:00+0100",
+  "end": "2026-12-11T17:45:00+0100",
+  "phase": {
+   "id": "2",
+   "label": "Impact bekend"
+  },
+  "impact": {
+   "value": 3
+  },
+  "expectedDuration": {
+   "description": "Dit duurt tot ongeveer 17:45 uur.",
+   "endTime": "2026-12-11T17:45:00+0100"
+  },
+  "publicationSections": [
+   {
+    "section": {
+     "stations": [
+      {
+       "uicCode": "8400747",
+       "stationCode": "ZL",
+       "name": "Zwolle",
+       "coordinate": {
+        "lat": 52.5047225952148,
+        "lng": 6.09194421768188
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400435",
+       "stationCode": "MP",
+       "name": "Meppel",
+       "coordinate": {
+        "lat": 52.6908340454102,
+        "lng": 6.19750022888184
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400578",
+       "stationCode": "SWK",
+       "name": "Steenwijk",
+       "coordinate": {
+        "lat": 52.7915109924316,
+        "lng": 6.11455576324463
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400705",
+       "stationCode": "WV",
+       "name": "Wolvega",
+       "coordinate": {
+        "lat": 52.8808326721191,
+        "lng": 6.00361108779907
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400305",
+       "stationCode": "HR",
+       "name": "Heerenveen",
+       "coordinate": {
+        "lat": 52.9613876342773,
+        "lng": 5.91416645050049
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400049",
+       "stationCode": "AKM",
+       "name": "Akkrum",
+       "coordinate": {
+        "lat": 53.0463905334473,
+        "lng": 5.84361124038696
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400266",
+       "stationCode": "GW",
+       "name": "Grou-Jirnsum",
+       "coordinate": {
+        "lat": 53.0888900756836,
+        "lng": 5.82250022888184
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400387",
+       "stationCode": "LW",
+       "name": "Leeuwarden",
+       "coordinate": {
+        "lat": 53.1958351135254,
+        "lng": 5.79222202301025
+       },
+       "countryCode": "NL"
+      }
+     ],
+     "direction": "BOTH",
+     "operators": [
+      "NS"
+     ]
+    },
+    "consequence": {
+     "section": {
+      "stations": [
+       {
+        "uicCode": "8400049",
+        "stationCode": "AKM",
+        "name": "Akkrum",
+        "coordinate": {
+         "lat": 53.0463905334473,
+         "lng": 5.84361124038696
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400266",
+        "stationCode": "GW",
+        "name": "Grou-Jirnsum",
+        "coordinate": {
+         "lat": 53.0888900756836,
+         "lng": 5.82250022888184
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400387",
+        "stationCode": "LW",
+        "name": "Leeuwarden",
+        "coordinate": {
+         "lat": 53.1958351135254,
+         "lng": 5.79222202301025
+        },
+        "countryCode": "NL"
+       }
+      ],
+      "direction": "BOTH",
+      "operators": [
+       "NS"
+      ]
+     },
+     "description": "veel minder treinen",
+     "level": "LESS_TRAINS"
+    },
+    "sectionType": "NL"
+   }
+  ],
+  "timespans": [
+   {
+    "start": "2026-12-11T15:38:00+0100",
+    "end": "2026-12-11T17:45:00+0100",
+    "period": "Vrijdag 11 december 15:38 uur t/m vrijdag 11 december 17:45 uur.",
+    "situation": {
+     "label": "Door een stroomstoring: tussen Akkrum en Leeuwarden rijden er veel minder treinen."
+    },
+    "cause": {
+     "label": "stroomstoring",
+     "type": "OTHER"
+    },
+    "advices": []
+   }
+  ],
+  "alternativeTransportTimespans": []
+ }
+]

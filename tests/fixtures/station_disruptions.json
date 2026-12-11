@@ -1,0 +1,243 @@
+[
+ {
+  "id": "7006842",
+  "isActive": true,
+  "title": "Utrecht - Leiden.",
+  "type": "MAINTENANCE",
+  "registrationTime": "2026-12-10T09:07:25+0100",
+  "releaseTime": "2026-12-11T16:13:22+0100",
+  "local": true,
+  "titleSections": [
+   [
+    {
+     "type": "STATION",
+     "value": "Utrecht C."
+    },
+    {
+     "type": "STATION",
+     "value": "Bodegraven"
+    },
+    {
+     "type": "ICON",
+     "value": "MAINTENANCE"
+    },
+    {
+     "type": "STATION",
+     "value": "Alphen a/d Rijn"
+    },
+    {
+     "type": "STATION",
+     "value": "Leiden C."
+    }
+   ]
+  ],
+  "start": "2026-10-12T04:00:00+0200",
+  "end": "2027-07-14T02:00:00+0200",
+  "period": "Maandag 12 oktober 4:00 uur t/m woensdag 14 juli 2027 2:00 uur.",
+  "impact": {
+   "value": 5
+  },
+  "publicationSections": [
+   {
+    "section": {
+     "stations": [
+      {
+       "uicCode": "8400621",
+       "stationCode": "UT",
+       "name": "Utrecht Centraal",
+       "coordinate": {
+        "lat": 52.0888900756836,
+        "lng": 5.11027765274048
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400607",
+       "stationCode": "UTLR",
+       "name": "Utrecht Leidsche Rijn",
+       "coordinate": {
+        "lat": 52.09896,
+        "lng": 5.06523
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400614",
+       "stationCode": "UTT",
+       "name": "Utrecht Terwijde",
+       "coordinate": {
+        "lat": 52.1000753,
+        "lng": 5.0439547
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400651",
+       "stationCode": "VTN",
+       "name": "Vleuten",
+       "coordinate": {
+        "lat": 52.103056,
+        "lng": 5.007404
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400702",
+       "stationCode": "WD",
+       "name": "Woerden",
+       "coordinate": {
+        "lat": 52.0849990844727,
+        "lng": 4.89361095428467
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400121",
+       "stationCode": "BDG",
+       "name": "Bodegraven",
+       "coordinate": {
+        "lat": 52.0813903808594,
+        "lng": 4.7461109161377
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400053",
+       "stationCode": "APN",
+       "name": "Alphen a/d Rijn",
+       "coordinate": {
+        "lat": 52.1244430541992,
+        "lng": 4.65777778625488
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400384",
+       "stationCode": "LDL",
+       "name": "Leiden Lammenschans",
+       "coordinate": {
+        "lat": 52.1469459533691,
+        "lng": 4.49249982833862
+       },
+       "countryCode": "NL"
+      },
+      {
+       "uicCode": "8400390",
+       "stationCode": "LEDN",
+       "name": "Leiden Centraal",
+       "coordinate": {
+        "lat": 52.1661109924316,
+        "lng": 4.48166656494141
+       },
+       "countryCode": "NL"
+      }
+     ],
+     "direction": "BOTH",
+     "operators": [
+      "NS"
+     ]
+    },
+    "consequence": {
+     "section": {
+      "stations": [
+       {
+        "uicCode": "8400121",
+        "stationCode": "BDG",
+        "name": "Bodegraven",
+        "coordinate": {
+         "lat": 52.0813903808594,
+         "lng": 4.7461109161377
+        },
+        "countryCode": "NL"
+       },
+       {
+        "uicCode": "8400053",
+        "stationCode": "APN",
+        "name": "Alphen a/d Rijn",
+        "coordinate": {
+         "lat": 52.1244430541992,
+         "lng": 4.65777778625488
+        },
+        "countryCode": "NL"
+       }
+      ],
+      "direction": "BOTH",
+      "operators": [
+       "NS"
+      ]
+     },
+     "description": "er rijden bussen",
+     "level": "LESS_TRAINS"
+    },
+    "sectionType": "NL"
+   }
+  ],
+  "timespans": [
+   {
+    "start": "2026-10-12T04:00:00+0200",
+    "end": "2027-07-14T02:00:00+0200",
+    "period": "Maandag 12 oktober 4:00 uur t/m woensdag 14 juli 2027 2:00 uur.",
+    "situation": {
+     "label": "Door werkzaamheden: tussen Bodegraven en Alphen a/d Rijn rijden er bussen."
+    },
+    "cause": {
+     "label": "werkzaamheden",
+     "type": "OTHER"
+    },
+    "additionalTravelTime": {
+     "label": "De extra reistijd verschilt per reis.",
+     "shortLabel": "De reistijd verschilt per reis."
+    },
+    "alternativeTransport": {
+     "label": "er rijden stopbussen",
+     "shortLabel": "er rijden stopbussen"
+    },
+    "advices": [
+     "Tussen Utrecht Centraal en Leiden Centraal kunt u omreizen via Amsterdam Zuid. Plan uw reis in de app."
+    ]
+   }
+  ],
+  "alternativeTransportTimespans": [
+   {
+    "start": "2026-10-12T04:00:00+0200",
+    "end": "2027-07-14T02:00:00+0200",
+    "alternativeTransport": {
+     "location": [
+      {
+       "station": {
+        "uicCode": "8400121",
+        "stationCode": "BDG",
+        "name": "Bodegraven",
+        "coordinate": {
+         "lat": 52.0813903808594,
+         "lng": 4.7461109161377
+        },
+        "countryCode": "NL"
+       },
+       "description": "vanaf het Stationsplein"
+      },
+      {
+       "station": {
+        "uicCode": "8400053",
+        "stationCode": "APN",
+        "name": "Alphen a/d Rijn",
+        "coordinate": {
+         "lat": 52.1244430541992,
+         "lng": 4.65777778625488
+        },
+        "countryCode": "NL"
+       },
+       "description": "vanaf het busstation, centrumzijde"
+      }
+     ],
+     "label": "Er rijden stopbussen tussen Bodegraven en Alphen a/d Rijn.",
+     "shortLabel": "Er rijden stopbussen Bodegraven - Alphen a/d Rijn."
+    }
+   }
+  ],
+  "summaryAdditionalTravelTime": {
+   "label": "De extra reistijd verschilt per reis.",
+   "shortLabel": "De reistijd verschilt per reis."
+  }
+ }
+]

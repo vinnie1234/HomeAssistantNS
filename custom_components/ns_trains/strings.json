@@ -1,0 +1,262 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the NS",
+        "description": "Enter your own NS API key. You get one for free: log in at the [NS API Portal]({portal_url}), open the product **Ns-App**, choose **Subscribe** and copy the **primary key**.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The primary or secondary key of your subscription to the Ns-App product."
+        }
+      },
+      "reauth_confirm": {
+        "title": "The NS API key no longer works",
+        "description": "Enter a new API key. Check in the [NS API Portal]({portal_url}) that your subscription to the product **Ns-App** is active.",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the NS API key",
+        "description": "Enter the new API key from the [NS API Portal]({portal_url}).",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The NS did not accept this key. Check that you copied it completely and that you subscribed to the product Ns-App.",
+      "rate_limited": "The NS says there were too many requests with this key. Try again in a few minutes.",
+      "cannot_connect": "Could not reach the NS. Try again in a moment."
+    },
+    "abort": {
+      "already_configured": "This API key is already added.",
+      "reauth_successful": "The new API key works.",
+      "reconfigure_successful": "The API key was changed."
+    }
+  },
+  "config_subentries": {
+    "route": {
+      "entry_type": "Route",
+      "initiate_flow": {
+        "user": "Add route",
+        "reconfigure": "Edit route"
+      },
+      "step": {
+        "route": {
+          "title": "Route",
+          "description": "Choose where the route starts and ends. Tip: type in the station fields to search.",
+          "data": {
+            "name": "Name",
+            "person": "Person",
+            "from_station": "From",
+            "to_station": "To",
+            "via_station": "Via (optional)",
+            "add_return": "Also add the way back"
+          },
+          "data_description": {
+            "name": "For example \"Work\". Shown in the device name.",
+            "person": "Optional. Links the route to a person: the device is named \"NS Work (Vincent)\" and every sensor gets the attribute `person`.",
+            "add_return": "Adds a second route with from and to swapped, in the same way as this route."
+          }
+        },
+        "timing": {
+          "title": "When to travel",
+          "description": "Live shows the next trains from now. A work day adds both ways: arrive by {arrive} on the way there, leave at {leave} on the way back, Monday to Friday.",
+          "data": {
+            "timing": "When to travel"
+          }
+        },
+        "time": {
+          "title": "Time of the route",
+          "description": "A fixed time, or the time of an entity. With an entity its time is used (a time, a date and time, a timestamp sensor or the start of a calendar event) and the fixed time is ignored. The offset moves the time: -10 means 10 minutes earlier.",
+          "data": {
+            "time": "Time",
+            "weekdays": "Days",
+            "time_entity": "Time from an entity (optional)",
+            "time_offset": "Offset (minutes)"
+          },
+          "data_description": {
+            "time_entity": "Input date/time, time, timestamp sensor or calendar. Leave empty to use the fixed time.",
+            "weekdays": "Only used with a fixed time: the route plans for the next of these days."
+          }
+        },
+        "options": {
+          "title": "Travel options",
+          "data": {
+            "extra_change_time": "Extra change time",
+            "local_trains_only": "Local trains only (sprinters)",
+            "exclude_high_speed": "No high-speed trains",
+            "exclude_reservation": "No trains that need a reservation",
+            "accessible": "Accessible journeys only"
+          }
+        }
+      },
+      "error": {
+        "same_station": "From and to are the same station."
+      },
+      "abort": {
+        "not_loaded": "The NS integration is not loaded. Check the API key first.",
+        "reconfigure_successful": "The route was changed."
+      }
+    },
+    "station": {
+      "entry_type": "Departure board",
+      "initiate_flow": {
+        "user": "Add departure board"
+      },
+      "step": {
+        "user": {
+          "title": "Departure board",
+          "description": "Shows the next trains that leave from a station.",
+          "data": {
+            "station": "Station"
+          }
+        }
+      },
+      "abort": {
+        "not_loaded": "The NS integration is not loaded. Check the API key first.",
+        "already_configured": "This station already has a departure board."
+      }
+    }
+  },
+  "selector": {
+    "timing": {
+      "options": {
+        "now": "Live: the next trains from now",
+        "departure": "Leave at a certain time",
+        "arrival": "Arrive by a certain time",
+        "workday": "Work day: both ways, Monday to Friday"
+      }
+    },
+    "weekdays": {
+      "options": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "departure": {
+        "name": "Departure"
+      },
+      "arrival": {
+        "name": "Arrival"
+      },
+      "duration": {
+        "name": "Travel time"
+      },
+      "delay": {
+        "name": "Delay"
+      },
+      "transfers": {
+        "name": "Transfers"
+      },
+      "platform": {
+        "name": "Platform"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "normal": "Normal",
+          "cancelled": "Cancelled",
+          "disruption": "Disruption",
+          "maintenance": "Maintenance",
+          "alternative_transport": "Alternative transport",
+          "uncertain": "Uncertain",
+          "replacement": "Replacement",
+          "additional": "Additional train",
+          "special": "Special",
+          "change_not_possible": "Change not possible",
+          "other": "Other"
+        }
+      },
+      "crowd": {
+        "name": "Crowdedness",
+        "state": {
+          "low": "Quiet",
+          "medium": "Moderate",
+          "high": "Busy",
+          "unknown": "Unknown"
+        }
+      },
+      "lines": {
+        "name": "Trains"
+      },
+      "next_departure": {
+        "name": "Next departure"
+      },
+      "disruptions": {
+        "name": "Disruptions"
+      },
+      "maintenance": {
+        "name": "Maintenance"
+      },
+      "calamities": {
+        "name": "Calamities"
+      }
+    },
+    "binary_sensor": {
+      "disrupted": {
+        "name": "Disrupted"
+      },
+      "platform_changed": {
+        "name": "Platform changed"
+      }
+    }
+  },
+  "services": {
+    "plan_trip": {
+      "name": "Plan a trip",
+      "description": "Looks up trips between two stations and returns them, for use in automations and scripts.",
+      "fields": {
+        "from_station": {
+          "name": "From",
+          "description": "Name or code of the station to leave from, for example Utrecht Centraal or UT."
+        },
+        "to_station": {
+          "name": "To",
+          "description": "Name or code of the destination station."
+        },
+        "via_station": {
+          "name": "Via",
+          "description": "Optional station the trip must pass."
+        },
+        "date_time": {
+          "name": "Date and time",
+          "description": "Leave from now when empty."
+        },
+        "arrive_by": {
+          "name": "Arrive by",
+          "description": "Treat the date and time as the time to arrive instead of the time to leave."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Refresh",
+      "description": "Fetches the latest data of all routes, departure boards and disruptions now."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "The NS integration is not loaded."
+    },
+    "unknown_station": {
+      "message": "No single station found for \"{station}\". Use the station code or the full name."
+    },
+    "request_refused": {
+      "message": "The NS refused this request. Check the stations and the time."
+    },
+    "api_error": {
+      "message": "The NS could not be asked: {error}"
+    }
+  }
+}

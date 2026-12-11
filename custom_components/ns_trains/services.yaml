@@ -1,0 +1,28 @@
+plan_trip:
+  fields:
+    from_station:
+      required: true
+      example: Utrecht Centraal
+      selector:
+        text:
+    to_station:
+      required: true
+      example: ASD
+      selector:
+        text:
+    via_station:
+      required: false
+      example: Amersfoort Centraal
+      selector:
+        text:
+    date_time:
+      required: false
+      selector:
+        datetime:
+    arrive_by:
+      required: false
+      default: false
+      selector:
+        boolean:
+
+refresh:
