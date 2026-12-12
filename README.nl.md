@@ -80,6 +80,10 @@ De kaart gebruikt Esri-tegels (geen sleutel nodig) en Leaflet.
 
 Personen met een route krijgen een sensor **Trein** (`none`, `at_station`, `boarding`, `on_train`) en een binaire sensor **In de trein**.
 De attributen noemen de trein, de richting, de vorige en volgende halte met tijd en spoor, het eindstation en de vertraging.
+Het attribuut `exit` zegt waar de persoon uitstapt, bij een trein van de eigen routes: het station, het spoor en de kant van de deuren,
+de verwachte aankomst met de vertraging, de haltes die nog komen, de afstand die nog te gaan is en hoever de rit is in procenten
+(`percent`). Dat is wat automatiseringen nodig hebben voor een live notificatie, bijvoorbeeld een Live Activity (iOS) of Live Update
+(Android) van de Companion-app.
 
 Zo beslist de integratie, met de locatie van de `person`-entiteit (de Companion-app) en de live treinposities van de NS:
 

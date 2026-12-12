@@ -20,6 +20,7 @@ from custom_components.ns_trains.riders import (
     PlannedTrain,
     StationHabit,
     assess,
+    exit_progress,
     match_vehicle,
     nearest_station,
     needs_vehicles,
@@ -293,6 +294,40 @@ def test_the_stops_behind_and_ahead_of_a_position_on_a_journey() -> None:
     assert progress.previous.name == first.name
     assert progress.next.name == second.name
     assert progress.last.name == journey.stopping_stops[-1].name
+
+
+def test_how_far_a_train_is_from_the_station_where_a_person_gets_off() -> None:
+    journey = parse_journey(load_fixture_json("journey.json"))
+    first, second, last = journey.stopping_stops[0], journey.stopping_stops[1], journey.stopping_stops[-1]
+    between = ((first.lat + second.lat) / 2, (first.lng + second.lng) / 2)
+
+    ride = exit_progress(journey, between, last.name, first.name)
+
+    assert ride is not None
+    assert ride.stop.name == last.name
+    assert ride.stops_left == len(journey.stopping_stops) - 1, "every stop after the first, counting the exit"
+    assert 0 < ride.percent < 50
+    assert ride.remaining_m > distance_m((second.lat, second.lng), (last.lat, last.lng)) * 0.5
+
+
+def test_the_ride_is_complete_at_the_exit_and_not_started_before_the_origin() -> None:
+    journey = parse_journey(load_fixture_json("journey.json"))
+    first, last = journey.stopping_stops[0], journey.stopping_stops[-1]
+
+    at_exit = exit_progress(journey, (last.lat, last.lng), last.name, first.name)
+    at_start = exit_progress(journey, (first.lat, first.lng), last.name, first.name)
+
+    assert at_exit is not None and at_exit.percent == 100 and at_exit.remaining_m == pytest.approx(0, abs=1)
+    assert at_start is not None and at_start.percent == 0
+
+
+def test_there_is_no_exit_progress_at_a_station_the_train_does_not_stop_at() -> None:
+    journey = parse_journey(load_fixture_json("journey.json"))
+    passing = next(stop for stop in journey.stops if not stop.stopping)
+    first = journey.stopping_stops[0]
+
+    assert exit_progress(journey, (first.lat, first.lng), passing.name) is None
+    assert exit_progress(journey, (first.lat, first.lng), "Nergenshuizen") is None
 
 
 # --- parsing of the live feeds ---

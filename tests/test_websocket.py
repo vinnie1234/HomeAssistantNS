@@ -221,9 +221,7 @@ async def test_the_feed_has_the_riders_with_their_journey(hass: HomeAssistant, m
     assert rider["position"]["live"] is True
     assert len(rider["stops"]) > 2 and {"lat", "lng", "stopping"} <= rider["stops"][0].keys()
     assert rider["next"]["name"] and rider["last"]["name"]
-    assert rider["exit"] == {
-        "station": "Amsterdam Centraal",
-        "arrival": rider["exit"]["arrival"],
-        "track": "7",
-        "side": "right",
-    }
+    assert rider["exit"]["station"] == "Amsterdam Centraal"
+    assert rider["exit"]["track"] == "7"
+    assert rider["exit"]["side"] == "right"
+    assert {"expected_arrival", "delay_min", "stops_left", "remaining_km", "percent"} <= rider["exit"].keys()

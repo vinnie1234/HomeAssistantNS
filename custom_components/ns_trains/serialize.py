@@ -6,6 +6,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
 from .models import Departure, Disruption, JourneyStop, Leg, Stop, Trip
+from .riders import exit_progress
 
 if TYPE_CHECKING:
     from .rider_tracker import RiderSnapshot
@@ -155,6 +156,40 @@ def _train_of(snapshot: RiderSnapshot) -> JsonObject | None:
     }
 
 
+def _exit_of(snapshot: RiderSnapshot) -> JsonObject | None:
+    """Where this person gets off and how far the train still is from there, when the train is one of their routes."""
+    planned, journey = snapshot.assessment.planned, snapshot.journey
+    if not planned:
+        return None
+    data: JsonObject = {
+        "station": planned.to_name,
+        "arrival": _iso(planned.arrival),
+        "track": planned.to_track,
+        "side": _side(planned.exit_side),
+        "expected_arrival": None,
+        "delay_min": None,
+        "stops_left": None,
+        "remaining_km": None,
+        "percent": None,
+    }
+    ride = (
+        exit_progress(journey, snapshot.position, planned.to_name, planned.from_name)
+        if journey and snapshot.position and planned.to_name
+        else None
+    )
+    if ride:
+        data.update(
+            expected_arrival=_iso(ride.stop.arrival),
+            delay_min=ride.stop.delay_min,
+            stops_left=ride.stops_left,
+            remaining_km=round(ride.remaining_m / 1000, 1),
+            percent=ride.percent,
+        )
+        if ride.stop.track:
+            data["track"] = ride.stop.track
+    return data
+
+
 def rider_to_dict(snapshot: RiderSnapshot, *, with_stops: bool = False) -> JsonObject:
     """What is known of one rider, for the entity attributes (short) and the card (with the stops of the journey)."""
     assessment, progress = snapshot.assessment, snapshot.progress
@@ -181,16 +216,7 @@ def rider_to_dict(snapshot: RiderSnapshot, *, with_stops: bool = False) -> JsonO
         "next": journey_stop_to_dict(progress.next) if progress and progress.next else None,
         "last": journey_stop_to_dict(progress.last) if progress else None,
         # Where this person gets off, known when the train is one of their routes
-        "exit": (
-            {
-                "station": planned.to_name,
-                "arrival": _iso(planned.arrival),
-                "track": planned.to_track,
-                "side": _side(planned.exit_side),
-            }
-            if planned
-            else None
-        ),
+        "exit": _exit_of(snapshot),
         "boarding": (
             {
                 "from": planned.from_name,

@@ -298,3 +298,43 @@ def progress_on(journey: Journey, point: Point) -> Progress:
         last=ahead[-1] if ahead else journey.stops[-1],
         distance_to_line_m=distance,
     )
+
+
+@dataclass(frozen=True, slots=True)
+class ExitProgress:
+    """How far a train is from the station where a person gets off."""
+
+    stop: JourneyStop  # the stop where they get off, with its expected arrival and delay
+    stops_left: int  # stops until there, counting the one where they get off
+    remaining_m: float  # along the line
+    percent: int  # of the ride from where they boarded to where they get off
+
+
+def exit_progress(
+    journey: Journey, point: Point, exit_name: str, origin_name: str | None = None
+) -> ExitProgress | None:
+    """Where a train is on the way to a station where a person gets off; None when it does not stop there."""
+    names = [stop.name.casefold() for stop in journey.stops]
+    target = exit_name.casefold()
+    if target not in names:
+        return None
+    exit_index = len(names) - 1 - names[::-1].index(target)
+    exit_stop = journey.stops[exit_index]
+    if not exit_stop.stopping:
+        return None
+    origin_index = names.index(origin_name.casefold()) if origin_name and origin_name.casefold() in names else 0
+    path = journey.path
+    along = [0.0]
+    for index in range(len(path) - 1):
+        along.append(along[-1] + distance_m(path[index], path[index + 1]))
+    _, segment, fraction = nearest_on_path(point, path)
+    here = along[segment] + fraction * (along[segment + 1] - along[segment])
+    ride = along[exit_index] - along[origin_index]
+    done = 0.0 if ride <= 0 else min(1.0, max(0.0, (here - along[origin_index]) / ride))
+    stops_left = sum(1 for stop in journey.stops[segment + 1 : exit_index + 1] if stop.stopping)
+    return ExitProgress(
+        stop=exit_stop,
+        stops_left=stops_left,
+        remaining_m=max(0.0, along[exit_index] - here),
+        percent=round(done * 100),
+    )

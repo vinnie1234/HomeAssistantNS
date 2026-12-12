@@ -79,6 +79,9 @@ The map uses Esri tiles (no key needed) and Leaflet.
 
 Persons that have a route get a sensor **Train** (`none`, `at_station`, `boarding`, `on_train`) and a binary sensor **In a train**.
 The attributes name the train, its direction, the previous and next stop with times and platform, the final stop and the delay.
+The attribute `exit` tells where the person gets off, for a train of their own routes: the station, the platform and side of the doors,
+the expected arrival with the delay, the stops to go, the distance left and how far the ride has come in percent (`percent`). That is
+what automations need for a live notification, for example a Live Activity (iOS) or Live Update (Android) of the Companion app.
 
 How it decides, using the location of the `person` entity (the Companion app) and the live train positions of the NS:
 

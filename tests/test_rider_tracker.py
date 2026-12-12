@@ -101,6 +101,12 @@ async def test_moving_along_with_a_train_puts_the_person_in_it(
     assert status.attributes["next"] is not None, "the next stop of the journey"
     assert status.attributes["exit"]["station"] == "Amsterdam Centraal"
     assert status.attributes["exit"]["side"] == "right", "the recorded trips exit on the right"
+    ride = status.attributes["exit"]
+    assert ride["expected_arrival"] is not None, "the arrival at the exit station, with the delay of the train"
+    assert ride["delay_min"] >= 0
+    assert ride["stops_left"] >= 1
+    assert 0 <= ride["percent"] <= 100
+    assert ride["remaining_km"] >= 0
     assert entry.runtime_data.riders.snapshot(PERSON).journey is not None
 
 
