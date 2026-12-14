@@ -41,7 +41,8 @@ STATUS_ON_TRAIN = "on_train"
 
 # A speed from two fixes is only meaningful when they are not too close together or too far apart
 MIN_FIX_GAP = timedelta(seconds=15)
-MAX_FIX_GAP = timedelta(minutes=10)
+# A phone in a train often reports only every ten to twenty minutes: the average speed over that stretch still tells
+MAX_FIX_GAP = timedelta(minutes=30)
 # A person moves with a train when their own speed is at least this and not far above the train's
 MIN_PERSON_SPEED_KMH = 15
 SPEED_MARGIN_SHARE = 1.5

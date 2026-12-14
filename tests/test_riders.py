@@ -100,6 +100,13 @@ def test_nearest_on_a_path_gives_the_segment_and_distance() -> None:
 # --- speed and matching ---
 
 
+def test_a_phone_that_reports_every_quarter_of_an_hour_still_gives_a_speed() -> None:
+    a = fix(UTRECHT, 0)
+    b = Fix(*ONE_KM_NORTH, 20, a.at + timedelta(minutes=15))
+
+    assert speed_kmh(a, b) is not None
+
+
 def test_speed_from_two_fixes() -> None:
     a = fix(UTRECHT, 0)
     b = fix(ONE_KM_NORTH, 1)
@@ -107,7 +114,7 @@ def test_speed_from_two_fixes() -> None:
     assert speed_kmh(a, b) == pytest.approx(60, rel=0.05)
 
 
-@pytest.mark.parametrize("seconds", [5, 700])
+@pytest.mark.parametrize("seconds", [5, 2400])
 def test_no_speed_from_fixes_too_close_or_too_far_apart(seconds: int) -> None:
     a = fix(UTRECHT, 0)
     b = Fix(*ONE_KM_NORTH, 20, a.at + timedelta(seconds=seconds))
