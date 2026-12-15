@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from custom_components.ns_trains.models import Vehicle
-from custom_components.ns_trains.riders import Habits, StationHabit
+from custom_components.ns_trains.rider_tracker import planned_from_json, planned_to_json
+from custom_components.ns_trains.riders import Habits, PlannedTrain, StationHabit
 
 from .conftest import route_data
 from .test_entities import setup_entry
@@ -130,6 +131,37 @@ async def test_a_quiet_phone_after_waiting_for_the_train_that_left_is_in_that_tr
     assert hass.states.get(IN_TRAIN).state == "on"
     assert status.attributes["exit"]["station"] == "Amsterdam Centraal"
     assert status.attributes["exit"]["expected_arrival"] is not None
+
+
+async def test_a_cached_position_after_the_train_left_does_not_mean_they_stayed(
+    hass: HomeAssistant, mock_client, freezer: FrozenDateTimeFactory
+) -> None:
+    await start(hass, ONE_KM_NORTH, freezer)
+    await move_to(hass, UTRECHT, freezer, minutes=10)
+    freezer.tick(timedelta(minutes=8))
+
+    # The phone answers a request with the place it had, as a new but worse fix
+    hass.states.async_set(
+        PERSON,
+        "not_home",
+        {"friendly_name": "Vincent", "latitude": UTRECHT[0], "longitude": UTRECHT[1], "gps_accuracy": 300},
+    )
+    await hass.async_block_till_done()
+
+    status = hass.states.get(STATUS)
+    assert status.state == "on_train"
+    assert status.attributes["inferred"] is True
+
+
+def test_the_train_someone_waited_for_survives_a_restart() -> None:
+    train = PlannedTrain(
+        "3043", "IC 3043", "ED", "Ede-Wageningen", "Nijmegen",
+        datetime(2026, 12, 15, 13, 5, tzinfo=UTC), datetime(2026, 12, 15, 13, 32, tzinfo=UTC),
+        "3", "RIGHT", "NMD", None,
+    )  # fmt: skip
+
+    assert planned_from_json(planned_to_json(train)) == train
+    assert planned_from_json({"number": "3043"}) is None
 
 
 async def test_a_car_next_to_the_track_is_not_a_train_ride(

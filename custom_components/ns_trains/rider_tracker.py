@@ -53,6 +53,18 @@ _LOGGER = logging.getLogger(__name__)
 # A journey is fetched again after this long, for the delays on it
 JOURNEY_MAX_AGE = timedelta(minutes=2)
 HABIT_SAVE_DELAY_SECONDS = 30
+# The text fields of a PlannedTrain: what is saved of the train a person waited for, so a restart does not lose it
+PLANNED_TEXT_FIELDS = (
+    "number",
+    "name",
+    "from_code",
+    "from_name",
+    "to_name",
+    "to_track",
+    "exit_side",
+    "to_code",
+    "next_number",
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -111,6 +123,26 @@ def fix_of(state: State | None) -> Fix | None:
     if lat is None or lng is None:
         return None
     return Fix(float(lat), float(lng), state.attributes.get("gps_accuracy"), state.last_updated)
+
+
+def planned_to_json(train: PlannedTrain) -> dict[str, str | None]:
+    return {
+        **{key: getattr(train, key) for key in PLANNED_TEXT_FIELDS},
+        "departure": train.departure.isoformat(),
+        "arrival": train.arrival.isoformat(),
+    }
+
+
+def planned_from_json(raw: Mapping[str, str | None]) -> PlannedTrain | None:
+    """A train saved by `planned_to_json`; None when what was saved is not usable."""
+    try:
+        return PlannedTrain(
+            **{key: raw[key] for key in PLANNED_TEXT_FIELDS},
+            departure=datetime.fromisoformat(raw["departure"]),
+            arrival=datetime.fromisoformat(raw["arrival"]),
+        )
+    except (KeyError, TypeError, ValueError):
+        return None
 
 
 def habits_to_json(habits: Mapping[str, Habits]) -> dict[str, dict[str, list[int]]]:
@@ -189,6 +221,10 @@ class RiderTracker:
         """Load what was learned, follow the persons, and return what to undo when the entry unloads."""
         stored = await self._store.async_load() or {}
         self._habits = habits_from_json(stored.get("habits", {}))
+        for person, raw in stored.get("waiting", {}).items():
+            expected = planned_from_json(raw["train"]) if person in self._memory else None
+            if expected:
+                self._memory[person] = replace(self._memory[person], expected=expected, changing=bool(raw["changing"]))
         for person in self.persons:
             await self._async_update(person)
         if not self.persons:
@@ -202,7 +238,7 @@ class RiderTracker:
         if self._stop_live:
             self._stop_live()
             self._stop_live = None
-        await self._store.async_save({"habits": habits_to_json(self._habits)})
+        await self._store.async_save(self._stored())
 
     # --- updating ---
 
@@ -231,7 +267,8 @@ class RiderTracker:
         if fix is None:
             return
         memory = self._memory[person]
-        quiet = tick and memory.fix is not None and fix.at == memory.fix.at
+        # A phone that has no new position says the same place again, sometimes with a new time: that is not a new fix
+        quiet = memory.fix is not None and (fix.point == memory.fix.point or (tick and fix.at == memory.fix.at))
         if quiet:
             if memory.train and await self._async_refresh_train(person):
                 # The phone is quiet but its train is still running: they are still in it
@@ -247,6 +284,8 @@ class RiderTracker:
                 vehicles = await self._async_vehicles_near(fix.point, VEHICLE_MATCH_M * 3)
             assessment, new_memory = self._assess(person, memory, fix, vehicles)
         self._memory[person] = new_memory
+        if (new_memory.expected, new_memory.changing) != (memory.expected, memory.changing):
+            self._save_soon()
         self._learn(person, assessment)
         await self._async_publish(person, assessment, fix, quiet=quiet)
 
@@ -269,12 +308,23 @@ class RiderTracker:
             observed_at=observed_at,
         )
 
+    def _stored(self) -> dict:
+        waiting = {
+            person: {"train": planned_to_json(memory.expected), "changing": memory.changing}
+            for person, memory in self._memory.items()
+            if memory.expected
+        }
+        return {"habits": habits_to_json(self._habits), "waiting": waiting}
+
+    def _save_soon(self) -> None:
+        self._store.async_delay_save(self._stored, HABIT_SAVE_DELAY_SECONDS)
+
     def _learn(self, person: str, assessment: Assessment) -> None:
         if assessment.visit_ended is None:
             return
         code, boarded = assessment.visit_ended
         self._habits[person] = self._habits.get(person, Habits()).with_visit(code, boarded=boarded)
-        self._store.async_delay_save(lambda: {"habits": habits_to_json(self._habits)}, HABIT_SAVE_DELAY_SECONDS)
+        self._save_soon()
 
     async def _async_journey(self, number: str) -> Journey | None:
         known = self._journeys.get(number)
