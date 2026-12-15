@@ -110,6 +110,28 @@ async def test_moving_along_with_a_train_puts_the_person_in_it(
     assert entry.runtime_data.riders.snapshot(PERSON).journey is not None
 
 
+async def test_a_quiet_phone_after_waiting_for_the_train_that_left_is_in_that_train(
+    hass: HomeAssistant, mock_client, freezer: FrozenDateTimeFactory
+) -> None:
+    await start(hass, ONE_KM_NORTH, freezer)
+    await move_to(hass, UTRECHT, freezer, minutes=10)
+    number = hass.states.get(STATUS).attributes["train"]["number"]
+    assert hass.states.get(STATUS).state == "boarding"
+
+    # The train leaves at 07:54 and the phone says nothing more
+    freezer.tick(timedelta(minutes=8))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+
+    status = hass.states.get(STATUS)
+    assert status.state == "on_train"
+    assert status.attributes["inferred"] is True
+    assert status.attributes["train"]["number"] == number
+    assert hass.states.get(IN_TRAIN).state == "on"
+    assert status.attributes["exit"]["station"] == "Amsterdam Centraal"
+    assert status.attributes["exit"]["expected_arrival"] is not None
+
+
 async def test_a_car_next_to_the_track_is_not_a_train_ride(
     hass: HomeAssistant, mock_client, freezer: FrozenDateTimeFactory
 ) -> None:

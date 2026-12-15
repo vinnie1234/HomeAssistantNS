@@ -88,6 +88,9 @@ How it decides, using the location of the `person` entity (the Companion app) an
 - **In a train:** the phone moves along with a live train: within a few hundred meters and at a train-like speed. A train of the
   person's own routes counts at once; any other train after two matches in a row, so a car next to the track does not count. A train
   that drops out of the feed (tunnel) is still ridden for a few minutes.
+- **In a train, from the timetable:** the person was about to board a train of their routes, it left, and the phone has not said they
+  stayed behind (a phone in a train is often quiet for a quarter of an hour). They are taken to be in that train (`inferred: true`),
+  with the position from the timetable, and after its arrival they wait for the connection of the same trip. A real location replaces this.
 - **About to board:** the person is at a station and a train of one of their routes leaves from there within minutes, and they just
   arrived or usually board there. Someone who works at a station is there for hours and never boards: they stay `at_station`.
   The integration learns this per person and station from earlier visits (kept in Home Assistant storage).

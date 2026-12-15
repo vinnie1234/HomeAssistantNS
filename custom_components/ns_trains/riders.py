@@ -8,6 +8,9 @@ The signals, strongest first:
 * **About to board:** the person is at a station, a train of one of their routes leaves from there within minutes,
   and they either just arrived or have a habit of boarding there. Carleen who works at a station is there for hours
   and has never boarded there: not a traveler. The moment she boards, the train moves with her and she is in it.
+* **Waited for a train that has left:** the person was about to board, the train has left, and the phone has not
+  said they stayed behind. A phone in a train is often quiet for a quarter of an hour, so they are taken to be in
+  that train (`inferred`) until a position says otherwise or the train has arrived.
 * **At a station:** near a station without a train to catch.
 """
 
@@ -16,6 +19,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
+from itertools import pairwise
 
 from .const import (
     BOARDING_AFTER_MIN,
@@ -47,6 +51,11 @@ MAX_FIX_GAP = timedelta(minutes=30)
 MIN_PERSON_SPEED_KMH = 15
 SPEED_MARGIN_SHARE = 1.5
 SPEED_MARGIN_KMH = 15
+# A location measured this soon after the planned departure may still be of someone who is in the train, at the station
+DEPARTURE_GRACE = timedelta(minutes=1)
+# Someone taken to be in a train from the timetable stays in it until it has arrived, and this long after
+INFERRED_END_MARGIN = timedelta(minutes=5)
+MAX_CHANGES = 4
 
 
 @dataclass(frozen=True, slots=True)
@@ -76,6 +85,8 @@ class PlannedTrain:
     arrival: datetime
     to_track: str | None = None
     exit_side: str | None = None  # "LEFT" or "RIGHT": the side of the train where the doors open at the end
+    to_code: str | None = None
+    next_number: str | None = None  # the train they change to here, when the trip has more than one
 
 
 @dataclass(frozen=True, slots=True)
@@ -124,6 +135,8 @@ class Memory:
     candidate: str | None = None
     streak: int = 0
     boarded_here: bool = False  # boarded a train during the current stay at the station
+    expected: PlannedTrain | None = None  # the train they were waiting for at the station, until it is known they left
+    changing: bool = False  # `expected` is the connection after a train they were taken to be in, not seen yet
 
 
 @dataclass(frozen=True, slots=True)
@@ -133,6 +146,8 @@ class Assessment:
     train_number: str | None = None
     vehicle: Vehicle | None = None  # the live position of the train, when known right now
     planned: PlannedTrain | None = None  # the train they are about to board, or the planned train they are in
+    # In the train only because they waited for it and have not been seen since: from the timetable, not from a position
+    inferred: bool = False
     speed_kmh: float | None = None
     # A stay at a station that just ended: the station code and whether they boarded a train there
     visit_ended: tuple[str, bool] | None = None
@@ -182,8 +197,15 @@ def match_vehicle(fix: Fix, person_speed: float | None, vehicles: Iterable[Vehic
 
 
 def needs_vehicles(memory: Memory, person_speed: float | None) -> bool:
-    """Whether to ask for live train positions: only when the person moves like a train, or is in one."""
-    return memory.train is not None or (person_speed is not None and person_speed >= MIN_RIDE_SPEED_KMH)
+    """Whether to ask for live train positions: only when the person moves like a train, or is in one.
+
+    Someone who waited for a train is looked for too: their train has most likely left with them.
+    """
+    return (
+        memory.train is not None
+        or memory.expected is not None
+        or (person_speed is not None and person_speed >= MIN_RIDE_SPEED_KMH)
+    )
 
 
 def _expected(planned: Iterable[PlannedTrain], now: datetime) -> dict[str, PlannedTrain]:
@@ -209,6 +231,36 @@ def _wants_to_board(memory: Memory, station_code: str, habit: StationHabit, now:
     return just_arrived or habit.boards_here
 
 
+def _stayed(expected: PlannedTrain, observed_at: datetime, station_code: str | None) -> bool:
+    """Whether they were seen at the station after their train had left."""
+    return station_code == expected.from_code and observed_at > expected.departure + DEPARTURE_GRACE
+
+
+def _inferred_train(
+    memory: Memory, now: datetime, observed_at: datetime, station_code: str | None
+) -> PlannedTrain | None:
+    """The train they waited for, once it has left and nothing says they stayed behind."""
+    expected = memory.expected
+    if expected is None or _stayed(expected, observed_at, station_code):
+        return None
+    return expected if expected.departure <= now <= expected.arrival + INFERRED_END_MARGIN else None
+
+
+def _change_trains(memory: Memory, planned: Iterable[PlannedTrain], now: datetime) -> Memory:
+    """Once the train they are taken to be in has arrived, they wait for the connection their trip has."""
+    expected, changing = memory.expected, memory.changing
+    for _ in range(MAX_CHANGES):
+        if expected is None or now <= expected.arrival or not expected.next_number:
+            break
+        follow = next(
+            (t for t in planned if t.number == expected.next_number and t.from_code == expected.to_code), None
+        )
+        if follow is None:
+            break
+        expected, changing = follow, True
+    return replace(memory, expected=expected, changing=changing)
+
+
 def assess(
     memory: Memory,
     fix: Fix,
@@ -217,9 +269,16 @@ def assess(
     planned: Iterable[PlannedTrain],
     habits: Habits,
     vehicles: Iterable[Vehicle] = (),
+    observed_at: datetime | None = None,
 ) -> tuple[Assessment, Memory]:
-    """What a new fix says: the assessment, and the memory to keep for the next fix."""
+    """What a new fix says: the assessment, and the memory to keep for the next fix.
+
+    `observed_at` is when the location was really measured, when `fix` only carries the current time because the phone
+    has been quiet: someone who waited for a train and was not seen after it left is taken to be in it.
+    """
     now = fix.at
+    observed_at = observed_at or now
+    stations = list(stations)
     planned = list(planned)
     speed = speed_kmh(memory.fix, fix)
     station = nearest_station(stations, fix.point)
@@ -260,6 +319,7 @@ def assess(
     facts = {"station": station, "speed_kmh": speed, "visit_ended": visit_ended}
 
     if train is not None:
+        memory = replace(memory, expected=None)
         return (
             Assessment(
                 STATUS_ON_TRAIN,
@@ -270,9 +330,41 @@ def assess(
             ),
             memory,
         )
+    if observed_at == now and memory.changing:
+        # A real location again: it says better where they are than the connection we expected
+        memory = replace(memory, expected=None, changing=False)
+    elif observed_at < now:
+        memory = _change_trains(memory, planned, now)
+    connection = memory.expected if memory.changing else None
+    if connection and now < connection.departure:
+        # The train they were in has arrived, and nothing says they did not go on to the connection
+        changing_at = next((s for s in stations if s.code == connection.from_code), None)
+        return (
+            Assessment(
+                STATUS_BOARDING,
+                train_number=connection.number,
+                planned=connection,
+                inferred=True,
+                **{**facts, "station": changing_at},
+            ),
+            memory,
+        )
+    inferred = _inferred_train(memory, now, observed_at, station_code)
+    if inferred:
+        # Waited for this train, it has left, and the phone has not said otherwise
+        memory = replace(memory, boarded_here=True)
+        return Assessment(
+            STATUS_ON_TRAIN, train_number=inferred.number, planned=inferred, inferred=True, **facts
+        ), memory
+    if memory.expected and (
+        _stayed(memory.expected, observed_at, station_code) or now > memory.expected.arrival + INFERRED_END_MARGIN
+    ):
+        memory = replace(memory, expected=None, boarded_here=False)
     if station:
         leaving = _about_to_leave(planned, station.code, now)
         if leaving and _wants_to_board(memory, station.code, habits.at(station.code), now):
+            if observed_at == now:
+                memory = replace(memory, expected=leaving)
             return Assessment(STATUS_BOARDING, train_number=leaving.number, planned=leaving, **facts), memory
         return Assessment(STATUS_AT_STATION, **facts), memory
     return Assessment(STATUS_NONE, **facts), memory
@@ -299,6 +391,26 @@ def progress_on(journey: Journey, point: Point) -> Progress:
         last=ahead[-1] if ahead else journey.stops[-1],
         distance_to_line_m=distance,
     )
+
+
+def timetable_position(journey: Journey, now: datetime) -> Point | None:
+    """Where the timetable puts a train at a moment: on the straight line between the stops it is between."""
+    timed = [(stop, stop.departure or stop.arrival) for stop in journey.stops]
+    timed = [(stop, at) for stop, at in timed if at is not None]
+    if not timed:
+        return None
+    if now <= timed[0][1]:
+        return (timed[0][0].lat, timed[0][0].lng)
+    for (before, left), (after, departs) in pairwise(timed):
+        reached = after.arrival or departs
+        if now <= reached:
+            span = (reached - left).total_seconds()
+            share = 1.0 if span <= 0 else (now - left).total_seconds() / span
+            return (
+                before.lat + (after.lat - before.lat) * share,
+                before.lng + (after.lng - before.lng) * share,
+            )
+    return (timed[-1][0].lat, timed[-1][0].lng)
 
 
 @dataclass(frozen=True, slots=True)

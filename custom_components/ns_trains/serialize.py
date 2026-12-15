@@ -199,6 +199,8 @@ def rider_to_dict(snapshot: RiderSnapshot, *, with_stops: bool = False) -> JsonO
     data: JsonObject = {
         "person": snapshot.person,
         "status": assessment.status,
+        # In the train because they waited for it and have not been seen since, not because their position says so
+        "inferred": assessment.inferred,
         "station": {"code": station.code, "name": station.name} if station else None,
         "train": _train_of(snapshot),
         "position": (

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -26,6 +27,7 @@ from custom_components.ns_trains.riders import (
     needs_vehicles,
     progress_on,
     speed_kmh,
+    timetable_position,
 )
 
 from .conftest import load_fixture_json
@@ -210,6 +212,142 @@ def test_someone_who_just_arrived_for_a_train_that_leaves_is_about_to_board() ->
     assert result.status == STATUS_BOARDING
     assert result.station.code == "UT"
     assert result.planned.number == "2920"
+
+
+def waiting_for_the_train(trip: list[PlannedTrain] | None = None) -> Memory:
+    """Seen at Utrecht, about to board the train that leaves 6 minutes later."""
+    _, memory = run(arrived_at_utrecht(), fix(UTRECHT, 2), planned=trip or [planned(6)])
+    return memory
+
+
+def test_someone_who_waited_for_a_train_that_left_is_in_it_while_the_phone_is_quiet() -> None:
+    memory = waiting_for_the_train()
+
+    # No new location since minute 2: the train left at minute 6
+    result, memory = run(memory, fix(UTRECHT, 9), planned=[planned(6)], observed_at=NOW + timedelta(minutes=2))
+
+    assert result.status == STATUS_ON_TRAIN
+    assert result.inferred
+    assert result.train_number == "2920"
+    assert result.planned.to_name == "Amersfoort"
+    assert memory.boarded_here
+
+
+def with_change() -> list[PlannedTrain]:
+    """The train that leaves in 6 minutes, and the connection to Amersfoort the trip has after it."""
+    first = replace(planned(6), to_code="AMF", next_number="3043")
+    second = replace(planned(28, number="3043", from_code="AMF"), from_name="Amersfoort Centraal", to_name="Zwolle")
+    return [first, second]
+
+
+def test_after_the_arrival_a_quiet_phone_waits_for_the_connection_of_the_trip() -> None:
+    trip = with_change()
+    memory = waiting_for_the_train(trip)
+
+    # The first train arrived at minute 26: the connection leaves at minute 28
+    result, memory = run(memory, fix(UTRECHT, 27), planned=trip, observed_at=NOW + timedelta(minutes=2))
+
+    assert result.status == STATUS_BOARDING
+    assert result.inferred
+    assert result.train_number == "3043"
+    assert result.station.code == "AMF", "where they change, not where the phone last was"
+    assert memory.changing
+
+
+def test_and_they_are_in_the_connection_once_it_has_left() -> None:
+    trip = with_change()
+    _, memory = run(waiting_for_the_train(trip), fix(UTRECHT, 27), planned=trip, observed_at=NOW + timedelta(minutes=2))
+
+    result, _ = run(memory, fix(UTRECHT, 30), planned=trip, observed_at=NOW + timedelta(minutes=2))
+
+    assert result.status == STATUS_ON_TRAIN
+    assert result.inferred
+    assert result.train_number == "3043"
+    assert result.planned.to_name == "Zwolle"
+
+
+def test_a_real_location_replaces_the_expected_connection() -> None:
+    trip = with_change()
+    _, memory = run(waiting_for_the_train(trip), fix(UTRECHT, 27), planned=trip, observed_at=NOW + timedelta(minutes=2))
+
+    result, memory = run(memory, fix(AMERSFOORT, 28), planned=trip)
+
+    assert not result.inferred
+    assert not memory.changing
+
+
+def test_without_a_connection_the_assumed_ride_just_ends() -> None:
+    result, _ = run(
+        waiting_for_the_train(), fix(UTRECHT, 40), planned=[planned(6)], observed_at=NOW + timedelta(minutes=2)
+    )
+
+    assert not result.inferred
+
+
+def test_it_is_not_assumed_before_the_train_leaves() -> None:
+    result, _ = run(
+        waiting_for_the_train(), fix(UTRECHT, 5), planned=[planned(6)], observed_at=NOW + timedelta(minutes=2)
+    )
+
+    assert result.status == STATUS_BOARDING
+    assert not result.inferred
+
+
+def test_someone_seen_at_the_station_after_the_train_left_stayed_behind() -> None:
+    memory = waiting_for_the_train()
+
+    result, memory = run(memory, fix(UTRECHT, 9), planned=[planned(6)])
+
+    assert result.status == STATUS_AT_STATION
+    assert not result.inferred
+    assert memory.expected is None
+    assert not memory.boarded_here
+
+
+def test_a_quiet_phone_that_last_said_station_after_the_departure_is_not_in_the_train() -> None:
+    _, memory = run(waiting_for_the_train(), fix(UTRECHT, 9), planned=[planned(6)])
+
+    result, _ = run(memory, fix(UTRECHT, 12), planned=[planned(6)], observed_at=NOW + timedelta(minutes=9))
+
+    assert not result.inferred
+
+
+def test_the_assumed_ride_ends_when_the_train_has_arrived() -> None:
+    memory = waiting_for_the_train()
+
+    result, memory = run(memory, fix(UTRECHT, 40), planned=[planned(6)], observed_at=NOW + timedelta(minutes=2))
+
+    assert result.status == STATUS_AT_STATION
+    assert not result.inferred
+    assert memory.expected is None
+
+
+def test_a_live_train_next_to_them_takes_over_from_the_assumption() -> None:
+    memory = waiting_for_the_train()
+    on_the_way = (UTRECHT[0] + 0.05, UTRECHT[1] + 0.05)
+
+    result, memory = run(memory, fix(on_the_way, 15), planned=[planned(6)], vehicles=[train_at(on_the_way)])
+
+    assert result.status == STATUS_ON_TRAIN
+    assert not result.inferred
+    assert result.vehicle is not None
+    assert memory.expected is None
+
+
+def test_someone_who_waited_for_a_train_is_looked_for_among_the_live_trains() -> None:
+    assert needs_vehicles(waiting_for_the_train(), None)
+
+
+def test_the_timetable_puts_the_train_between_its_stops() -> None:
+    journey = parse_journey(load_fixture_json("journey.json"))
+    first, second = [stop for stop in journey.stops if stop.stopping][:2]
+    middle = first.departure + (second.arrival - first.departure) / 2
+
+    lat, lng = timetable_position(journey, middle)
+
+    assert lat == pytest.approx((first.lat + second.lat) / 2, abs=0.01)
+    assert lng == pytest.approx((first.lng + second.lng) / 2, abs=0.01)
+    assert timetable_position(journey, first.departure - timedelta(hours=1)) == (first.lat, first.lng)
 
 
 def test_someone_at_the_station_without_a_train_to_catch_is_only_at_the_station() -> None:

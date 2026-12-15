@@ -44,6 +44,7 @@ from .riders import (
     needs_vehicles,
     progress_on,
     speed_kmh,
+    timetable_position,
 )
 from .stations import StationDirectory
 
@@ -78,10 +79,12 @@ def planned_trains(routes: Iterable[RouteCoordinator], person: str) -> list[Plan
         if coordinator.route.person != person or coordinator.data is None:
             continue
         for trip in coordinator.data.upcoming:
-            for leg in trip.transit_legs:
+            legs = trip.transit_legs
+            for index, leg in enumerate(legs):
                 code = leg.origin.station_code
                 if not leg.number or not code or trip.cancelled:
                     continue
+                following = legs[index + 1] if index + 1 < len(legs) else None
                 planned.append(
                     PlannedTrain(
                         number=leg.number,
@@ -93,6 +96,8 @@ def planned_trains(routes: Iterable[RouteCoordinator], person: str) -> list[Plan
                         arrival=leg.destination.actual_time or leg.destination.planned_time,
                         to_track=leg.destination.actual_track or leg.destination.planned_track,
                         exit_side=leg.destination.exit_side,
+                        to_code=leg.destination.station_code,
+                        next_number=following.number if following else None,
                     )
                 )
     return planned
@@ -226,14 +231,15 @@ class RiderTracker:
         if fix is None:
             return
         memory = self._memory[person]
-        if tick and memory.fix is not None and fix.at == memory.fix.at:
+        quiet = tick and memory.fix is not None and fix.at == memory.fix.at
+        if quiet:
             if memory.train and await self._async_refresh_train(person):
                 # The phone is quiet but its train is still running: they are still in it
                 self._memory[person] = replace(memory, last_match=dt_util.utcnow())
                 return
             # No new location: only let time pass, without a speed to go on
             fix = replace(fix, at=dt_util.utcnow())
-            assessment, new_memory = self._assess(person, replace(memory, fix=None), fix, ())
+            assessment, new_memory = self._assess(person, replace(memory, fix=None), fix, (), observed_at=memory.fix.at)
             new_memory = replace(new_memory, fix=memory.fix)
         else:
             vehicles: list[Vehicle] = []
@@ -242,9 +248,17 @@ class RiderTracker:
             assessment, new_memory = self._assess(person, memory, fix, vehicles)
         self._memory[person] = new_memory
         self._learn(person, assessment)
-        await self._async_publish(person, assessment, fix, new_memory)
+        await self._async_publish(person, assessment, fix, quiet=quiet)
 
-    def _assess(self, person: str, memory: Memory, fix: Fix, vehicles: Iterable[Vehicle]) -> tuple[Assessment, Memory]:
+    def _assess(
+        self,
+        person: str,
+        memory: Memory,
+        fix: Fix,
+        vehicles: Iterable[Vehicle],
+        *,
+        observed_at: datetime | None = None,
+    ) -> tuple[Assessment, Memory]:
         return assess(
             memory,
             fix,
@@ -252,6 +266,7 @@ class RiderTracker:
             planned=planned_trains(self._routes.values(), person),
             habits=self._habits.get(person, Habits()),
             vehicles=vehicles,
+            observed_at=observed_at,
         )
 
     def _learn(self, person: str, assessment: Assessment) -> None:
@@ -274,15 +289,19 @@ class RiderTracker:
         self._journeys[number] = (journey, now)
         return journey
 
-    async def _async_publish(self, person: str, assessment: Assessment, fix: Fix, memory: Memory) -> None:
+    async def _async_publish(self, person: str, assessment: Assessment, fix: Fix, *, quiet: bool = False) -> None:
         journey = None
         if assessment.train_number and assessment.status in (STATUS_ON_TRAIN, STATUS_BOARDING):
             journey = await self._async_journey(assessment.train_number)
         vehicle = assessment.vehicle
         live = vehicle is not None
         position = (vehicle.lat, vehicle.lng) if vehicle else fix.point
+        by_timetable = journey is not None and assessment.inferred and quiet and not live
+        if by_timetable:
+            # The phone is quiet: the last known position is where they got on, so go by where the train should be
+            position = timetable_position(journey, fix.at) or position
         progress = progress_on(journey, position) if journey else None
-        if assessment.status == STATUS_ON_TRAIN and not live:
+        if assessment.status == STATUS_ON_TRAIN and not live and not by_timetable:
             # The train dropped out of the feed: it is where it was last seen
             previous = self._snapshots[person]
             position = previous.position or position
