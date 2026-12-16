@@ -56,6 +56,8 @@ DEPARTURE_GRACE = timedelta(minutes=1)
 # Someone taken to be in a train from the timetable stays in it until it has arrived, and this long after
 INFERRED_END_MARGIN = timedelta(minutes=5)
 MAX_CHANGES = 4
+# A train takes someone at least this far from the station per minute, a walker does not (150 m/min is 9 km/h)
+TRAIN_METERS_PER_MIN = 150
 
 
 @dataclass(frozen=True, slots=True)
@@ -261,6 +263,48 @@ def _change_trains(memory: Memory, planned: Iterable[PlannedTrain], now: datetim
     return replace(memory, expected=expected, changing=changing)
 
 
+def _left_with_train(
+    memory: Memory,
+    fix: Fix,
+    previous_station: str | None,
+    station_code: str | None,
+    stations: list[Station],
+    planned: list[PlannedTrain],
+) -> PlannedTrain | None:
+    """The train a person left a station with: it left between their last position there and the first one away from it.
+
+    A phone reports so rarely that the first position away is often some kilometers along the track. They must also be
+    as far away as the train brought them by then, or they only walked out of the station.
+    """
+    before = memory.fix
+    if before is None or not previous_station or station_code == previous_station:
+        return None
+    window_start, window_end = before.at - DEPARTURE_GRACE, fix.at + DEPARTURE_GRACE
+    leaving = [t for t in planned if t.from_code == previous_station and window_start <= t.departure <= window_end]
+    if not leaving:
+        return None
+    train = min(leaving, key=lambda t: t.departure)
+    return train if _far_from(previous_station, fix, stations, fix.at, train) else None
+
+
+def _with_train(expected: PlannedTrain, fix: Fix, stations: list[Station]) -> bool:
+    """Whether a position fits being in the train: it has not left yet, or they are as far away as it brings them."""
+    if fix.at < expected.departure:
+        return True
+    return _far_from(expected.from_code, fix, stations, fix.at, expected) or fix.at > expected.arrival
+
+
+def _far_from(code: str, fix: Fix, stations: list[Station], now: datetime, train: PlannedTrain) -> bool:
+    """Whether a person is as far from a station as the train that left it must have brought them by now."""
+    origin = next((s for s in stations if s.code == code and s.lat is not None and s.lng is not None), None)
+    if origin is None:
+        return False
+    minutes = (now - train.departure).total_seconds() / 60
+    if minutes < 0:
+        return False
+    return distance_m(fix.point, (origin.lat, origin.lng)) >= TRAIN_METERS_PER_MIN * max(0.0, minutes - 1)
+
+
 def assess(
     memory: Memory,
     fix: Fix,
@@ -281,6 +325,7 @@ def assess(
     stations = list(stations)
     planned = list(planned)
     speed = speed_kmh(memory.fix, fix)
+    memory_before_fix = memory
     station = nearest_station(stations, fix.point)
 
     station_code = station.code if station else None
@@ -330,6 +375,27 @@ def assess(
             ),
             memory,
         )
+    if observed_at == now and memory.expected is None:
+        # Seen leaving a station as a train of their routes left it: they are in it
+        left_with = _left_with_train(memory_before_fix, fix, previous_station, station_code, stations, planned)
+        if left_with:
+            memory = replace(memory, expected=left_with, changing=False)
+    if (
+        observed_at == now
+        and memory.expected
+        and not memory.changing
+        and not _with_train(memory.expected, fix, stations)
+    ):
+        # A real location that is not where the train they waited for must have brought them: they walked off
+        memory = replace(memory, expected=None, boarded_here=False)
+    if (
+        observed_at == now
+        and memory.expected
+        and station_code == memory.expected.to_code
+        and now >= memory.expected.arrival - DEPARTURE_GRACE
+    ):
+        # At the station where that train ends, as it arrives: the ride is over
+        memory = replace(memory, expected=None)
     if observed_at == now and memory.changing:
         # A real location again: it says better where they are than the connection we expected
         memory = replace(memory, expected=None, changing=False)

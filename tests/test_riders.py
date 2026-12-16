@@ -284,6 +284,64 @@ def test_without_a_connection_the_assumed_ride_just_ends() -> None:
     assert not result.inferred
 
 
+def at_utrecht_for_hours() -> Memory:
+    """At the station since we started looking (they work there): never about to board."""
+    _, memory = run(Memory(), fix(UTRECHT, -120))
+    return memory
+
+
+def test_someone_who_leaves_the_station_as_their_train_leaves_is_in_it_even_when_never_seen_waiting() -> None:
+    memory = at_utrecht_for_hours()
+    assert run(memory, fix(UTRECHT, 0), planned=[planned(3)])[0].status == STATUS_AT_STATION
+    far = (UTRECHT[0] + 0.02, UTRECHT[1])  # 2.2 km
+
+    result, memory = run(memory, fix(far, 6), planned=[planned(3)])
+
+    assert result.status == STATUS_ON_TRAIN
+    assert result.inferred
+    assert result.train_number == "2920"
+    assert memory.boarded_here
+
+
+def test_someone_who_only_walks_out_of_the_station_as_a_train_leaves_is_not_in_it() -> None:
+    near = (UTRECHT[0] + 0.0054, UTRECHT[1])  # 600 m, 7 minutes after the train left
+
+    result, _ = run(at_utrecht_for_hours(), fix(near, 10), planned=[planned(3)])
+
+    assert not result.inferred
+
+
+def test_a_train_that_left_long_before_they_left_the_station_is_not_theirs() -> None:
+    far = (UTRECHT[0] + 0.02, UTRECHT[1])
+
+    result, _ = run(at_utrecht_for_hours(), fix(far, 30), planned=[planned(-20)])
+
+    assert not result.inferred
+
+
+def test_a_later_position_close_to_the_station_says_they_were_not_in_the_train() -> None:
+    memory = at_utrecht_for_hours()
+    far = (UTRECHT[0] + 0.02, UTRECHT[1])
+    _, memory = run(memory, fix(far, 6), planned=[planned(3)])
+    near = (UTRECHT[0] + 0.003, UTRECHT[1])
+
+    result, memory = run(memory, fix(near, 20), planned=[planned(3)])
+
+    assert not result.inferred
+    assert memory.expected is None
+
+
+def test_arriving_at_the_station_where_the_train_ends_ends_the_ride() -> None:
+    memory = at_utrecht_for_hours()
+    train = replace(planned(3), to_code="AMF")
+    _, memory = run(memory, fix((UTRECHT[0] + 0.02, UTRECHT[1]), 6), planned=[train])
+
+    result, memory = run(memory, fix(AMERSFOORT, 24), planned=[train])
+
+    assert not result.inferred
+    assert memory.expected is None
+
+
 def test_it_is_not_assumed_before_the_train_leaves() -> None:
     result, _ = run(
         waiting_for_the_train(), fix(UTRECHT, 5), planned=[planned(6)], observed_at=NOW + timedelta(minutes=2)
