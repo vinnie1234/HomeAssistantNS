@@ -311,6 +311,26 @@ def test_someone_who_only_walks_out_of_the_station_as_a_train_leaves_is_not_in_i
     assert not result.inferred
 
 
+def test_someone_who_walks_out_of_the_station_the_minute_the_train_leaves_is_not_in_it() -> None:
+    memory = at_utrecht_for_hours()
+    assert run(memory, fix(UTRECHT, 0), planned=[planned(0.5)])[0].status != STATUS_ON_TRAIN
+    outside = (UTRECHT[0] + 0.0036, UTRECHT[1])  # 400 m, half a minute after the train left
+
+    result, _ = run(memory, fix(outside, 1), planned=[planned(0.5)])
+
+    assert not result.inferred
+
+
+def test_someone_who_walked_off_before_the_train_left_is_not_in_it_when_the_phone_goes_quiet() -> None:
+    walked_off = (UTRECHT[0] + 0.0054, UTRECHT[1])  # 600 m away, two minutes before the train leaves
+    _, memory = run(waiting_for_the_train(), fix(walked_off, 4), planned=[planned(6)])
+
+    result, memory = run(memory, fix(walked_off, 9), planned=[planned(6)], observed_at=NOW + timedelta(minutes=4))
+
+    assert not result.inferred
+    assert memory.expected is None
+
+
 def test_a_train_that_left_long_before_they_left_the_station_is_not_theirs() -> None:
     far = (UTRECHT[0] + 0.02, UTRECHT[1])
 

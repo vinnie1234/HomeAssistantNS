@@ -58,6 +58,9 @@ INFERRED_END_MARGIN = timedelta(minutes=5)
 MAX_CHANGES = 4
 # A train takes someone at least this far from the station per minute, a walker does not (150 m/min is 9 km/h)
 TRAIN_METERS_PER_MIN = 150
+# A train that just left is hardly further away than someone walking out of the station: nobody is taken to be in a
+# train that left less far from the station than this
+MIN_TRAIN_DISTANCE_M = 600
 
 
 @dataclass(frozen=True, slots=True)
@@ -274,7 +277,8 @@ def _left_with_train(
     """The train a person left a station with: it left between their last position there and the first one away from it.
 
     A phone reports so rarely that the first position away is often some kilometers along the track. They must also be
-    as far away as the train brought them by then, or they only walked out of the station.
+    as far away as the train brought them by then, or they only walked out of the station (which also happens just as a
+    train leaves).
     """
     before = memory.fix
     if before is None or not previous_station or station_code == previous_station:
@@ -290,19 +294,25 @@ def _left_with_train(
 def _with_train(expected: PlannedTrain, fix: Fix, stations: list[Station]) -> bool:
     """Whether a position fits being in the train: it has not left yet, or they are as far away as it brings them."""
     if fix.at < expected.departure:
-        return True
+        # Not at the station any more before the train leaves: they walked off
+        station = nearest_station(stations, fix.point)
+        return station is not None and station.code == expected.from_code
     return _far_from(expected.from_code, fix, stations, fix.at, expected) or fix.at > expected.arrival
 
 
 def _far_from(code: str, fix: Fix, stations: list[Station], now: datetime, train: PlannedTrain) -> bool:
-    """Whether a person is as far from a station as the train that left it must have brought them by now."""
+    """Whether a person is as far from a station as the train that left it must have brought them by now.
+
+    Never closer than a walker gets in the first minutes (MIN_TRAIN_DISTANCE_M).
+    """
     origin = next((s for s in stations if s.code == code and s.lat is not None and s.lng is not None), None)
     if origin is None:
         return False
     minutes = (now - train.departure).total_seconds() / 60
     if minutes < 0:
         return False
-    return distance_m(fix.point, (origin.lat, origin.lng)) >= TRAIN_METERS_PER_MIN * max(0.0, minutes - 1)
+    needed = max(MIN_TRAIN_DISTANCE_M, TRAIN_METERS_PER_MIN * (minutes - 1))
+    return distance_m(fix.point, (origin.lat, origin.lng)) >= needed
 
 
 def assess(
